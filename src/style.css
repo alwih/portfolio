@@ -349,30 +349,119 @@ a {
   outline-offset: 2px;
 }
 
+.sections {
+  display: grid;
+  gap: var(--space-3xl);
+  padding-block: var(--space-3xl);
+}
+
+.sections h2 {
+  margin: 0 0 var(--space-lg);
+  font-size: clamp(2rem, 4vw, 2.6rem);
+  line-height: 1.1;
+}
+
+.sections h3 {
+  margin: 0;
+  font-size: 1.0625rem;
+  font-weight: 700;
+}
+
+.about {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr);
+  gap: var(--space-lg) var(--space-2xl);
+}
+
+.about-text p {
+  max-width: 60ch;
+  margin: 0 0 var(--space-md);
+}
+
+.overall {
+  margin-block-end: var(--space-xl);
+}
+
+.overall p {
+  margin: var(--space-2xs) 0 0;
+}
+
 .repo-list {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(min(100%, 18rem), 1fr));
-  gap: 1rem;
+  /* Two columns: ten repos fill five even rows. */
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-lg);
+  margin: 0;
   padding: 0;
   list-style: none;
 }
 
 .repo {
-  padding: 1rem;
+  display: grid;
+  align-content: start;
+  gap: var(--space-xs);
+  padding: var(--space-lg);
   border-radius: var(--radius-panel);
   background: var(--color-paper-2);
 }
 
 .repo h3 {
-  margin: 0;
   overflow-wrap: anywhere;
+}
+
+.repo h3 a {
+  display: inline-block;
+  padding-block: var(--space-xs);
+}
+
+.repo p {
+  margin: 0;
+}
+
+.repo-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-md);
+  font-size: 0.875rem;
+}
+
+.contact-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-xs) var(--space-xl);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-size: 1.25rem;
+}
+
+.contact-links a {
+  display: inline-block;
+  padding-block: var(--space-sm);
+}
+
+footer {
+  padding-block: var(--space-lg) var(--space-xl);
+  border-top: 1px solid var(--color-rule);
+  font-size: 0.875rem;
+}
+
+footer p {
+  margin: 0;
+}
+
+@media (max-width: 48rem) {
+  .about,
+  .repo-list {
+    grid-template-columns: minmax(0, 1fr);
+  }
 }
 
 .share-bar {
   display: flex;
-  gap: 2px;
-  height: 0.5rem;
-  margin-block: 0.5rem;
+  gap: var(--space-3xs);
+  height: 10px;
+  margin-block: var(--space-xs);
   overflow: hidden;
   border-radius: 4px;
 }
@@ -380,7 +469,7 @@ a {
 .share-list {
   display: flex;
   flex-wrap: wrap;
-  gap: 0.25rem 1rem;
+  gap: var(--space-2xs) var(--space-md);
   margin: 0;
   padding: 0;
   list-style: none;
@@ -390,7 +479,7 @@ a {
 .share-list li {
   display: flex;
   align-items: center;
-  gap: 0.375rem;
+  gap: var(--space-xs);
 }
 
 .share-dot {
@@ -411,25 +500,6 @@ a {
   background: var(--color-plate);
 }
 
-.contact {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.5rem 1.5rem;
-  padding: 0;
-  list-style: none;
-}
-
-.contact a {
-  display: inline-block;
-  padding-block: 0.5rem;
-}
-
-footer {
-  max-width: 64rem;
-  margin-inline: auto;
-  padding: 0 1rem 2rem;
-  font-size: 0.875rem;
-}
 
 .theme-toggle {
   min-height: 44px;

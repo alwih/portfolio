@@ -11,6 +11,7 @@ const { calendar, repos } = github;
 byId('contributions-total').textContent = calendar.total.toLocaleString('en-US');
 renderCalendar(byId<HTMLTableElement>('calendar'), byId('calendar-tooltip'), calendar.weeks);
 
+byId('repo-count').textContent = String(repos.length);
 byId('languages-overall').append(renderShares(overallShares(repos)));
 renderRepos(byId('repo-list'), repos);
 
