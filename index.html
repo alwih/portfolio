@@ -10,22 +10,65 @@
     <script type="module" src="/src/main.ts"></script>
   </head>
   <body>
-    <button id="theme-toggle" class="theme-toggle" type="button" aria-pressed="false">Dark theme</button>
+    <header class="topbar">
+      <div class="container topbar-inner">
+        <button id="theme-toggle" class="theme-toggle" type="button" aria-pressed="false">
+          Dark theme
+        </button>
+      </div>
+    </header>
     <main>
-      <header class="profile">
-        <img
-          class="profile-photo"
-          src="https://avatars.githubusercontent.com/u/46988213?s=320&amp;v=4"
-          alt="Photo of Alwi Hassan"
-          width="160"
-          height="160"
-        />
-        <div>
-          <h1>Alwi Hassan</h1>
-          <p class="headline">QA Engineer</p>
-        </div>
-      </header>
+      <div class="field">
+        <section class="hero container" aria-labelledby="name">
+          <div class="hero-text">
+            <h1 id="name">Alwi Hassan</h1>
+            <p class="sub">QA Engineer testing IT and fintech products, by hand and in code.</p>
+            <p class="actions">
+              <a class="button" href="mailto:alwihassan22@gmail.com">Email Alwi</a>
+              <a href="https://www.linkedin.com/in/alwihassan/">LinkedIn</a>
+            </p>
+          </div>
+          <img
+            class="hero-photo"
+            src="https://avatars.githubusercontent.com/u/46988213?s=640&amp;v=4"
+            alt="Photo of Alwi Hassan"
+            width="480"
+            height="600"
+          />
+        </section>
 
+        <section class="year container contributions" aria-labelledby="contributions-title">
+          <h2 id="contributions-title">
+            <span id="contributions-total"></span> contributions in the last year
+          </h2>
+          <div class="calendar-scroll">
+            <table
+              id="calendar"
+              class="calendar"
+              role="grid"
+              aria-labelledby="contributions-title"
+              aria-describedby="calendar-help"
+            ></table>
+          </div>
+          <div class="tooltip" id="calendar-tooltip" aria-hidden="true" hidden></div>
+          <div class="year-foot">
+            <p id="calendar-help" class="hint">
+              Arrow keys move between days. Home and End go to the start and end of a row.
+            </p>
+            <div class="legend" aria-hidden="true">
+              <span>Less</span>
+              <span class="swatch" data-level="0"></span>
+              <span class="swatch" data-level="1"></span>
+              <span class="swatch" data-level="2"></span>
+              <span class="swatch" data-level="3"></span>
+              <span class="swatch" data-level="4"></span>
+              <span>More</span>
+            </div>
+          </div>
+        </section>
+      </div>
+
+      <div class="container sections">
       <section aria-labelledby="about-title">
         <h2 id="about-title">About</h2>
         <p>
@@ -40,33 +83,6 @@
           A team worker who likes to encourage others to be more clever and proactive, and who
           believes the workload gets lighter with creative and bold people working toward the
           same goal.
-        </p>
-      </section>
-
-      <section class="contributions" aria-labelledby="contributions-title">
-        <h2 id="contributions-title">Contributions</h2>
-        <p id="contributions-total"></p>
-        <div class="calendar-scroll">
-          <table
-            id="calendar"
-            class="calendar"
-            role="grid"
-            aria-labelledby="contributions-title"
-            aria-describedby="contributions-total calendar-help"
-          ></table>
-        </div>
-        <div class="tooltip" id="calendar-tooltip" aria-hidden="true" hidden></div>
-        <div class="legend" aria-hidden="true">
-          <span>Less</span>
-          <span class="swatch" data-level="0"></span>
-          <span class="swatch" data-level="1"></span>
-          <span class="swatch" data-level="2"></span>
-          <span class="swatch" data-level="3"></span>
-          <span class="swatch" data-level="4"></span>
-          <span>More</span>
-        </div>
-        <p id="calendar-help" class="hint">
-          Arrow keys move between days. Home and End go to the start and end of a row.
         </p>
       </section>
 
@@ -86,8 +102,9 @@
           <li><a href="mailto:alwihassan22@gmail.com">Email: alwihassan22@gmail.com</a></li>
         </ul>
       </section>
+      </div>
     </main>
-    <footer>
+    <footer class="container">
       <p id="data-note" class="muted"></p>
     </footer>
   </body>

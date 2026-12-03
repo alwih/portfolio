@@ -8,8 +8,7 @@ const byId = <T extends HTMLElement>(id: string) => document.getElementById(id) 
 setUpThemeToggle(byId<HTMLButtonElement>('theme-toggle'));
 
 const { calendar, repos } = github;
-byId('contributions-total').textContent =
-  `${calendar.total.toLocaleString('en-US')} contributions in the last year`;
+byId('contributions-total').textContent = calendar.total.toLocaleString('en-US');
 renderCalendar(byId<HTMLTableElement>('calendar'), byId('calendar-tooltip'), calendar.weeks);
 
 byId('languages-overall').append(renderShares(overallShares(repos)));

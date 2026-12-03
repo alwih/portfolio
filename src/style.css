@@ -31,6 +31,7 @@
   --color-rule: oklch(88% 0.012 262);
   --color-accent: oklch(80% 0.15 75);
   --color-accent-ink: oklch(22% 0.04 75);
+  --color-accent-hover: oklch(86% 0.13 78);
   --color-focus: oklch(52% 0.13 70);
   --color-focus-on-field: oklch(82% 0.14 75);
   --color-plate: oklch(99% 0.003 262);
@@ -114,30 +115,126 @@ h2 {
   text-wrap: balance;
 }
 
-main {
-  max-width: 64rem;
+.container {
+  width: min(100% - 2 * var(--gutter), var(--container));
   margin-inline: auto;
-  padding: 1.5rem 1rem 4rem;
 }
 
-.profile {
+/* The navy field: top bar, hero and the year share it in both modes. */
+.topbar,
+.field {
+  --color-focus: var(--color-focus-on-field);
+  background: var(--color-field);
+  color: var(--color-field-ink);
+}
+
+.topbar-inner {
+  display: flex;
+  justify-content: flex-end;
+  padding-block: var(--space-md) 0;
+}
+
+.hero {
+  display: grid;
+  grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr);
+  gap: var(--space-2xl);
+  align-items: end;
+  padding-block-start: var(--space-lg);
+}
+
+.hero-text {
+  min-width: 0;
+}
+
+.hero h1 {
+  margin: 0;
+  font-size: clamp(3.5rem, 8vw, 7rem);
+  line-height: 0.95;
+  letter-spacing: -0.02em;
+  overflow-wrap: break-word;
+}
+
+.sub {
+  max-width: 30ch;
+  margin: var(--space-lg) 0 var(--space-xl);
+  color: var(--color-field-muted);
+  font-size: 1.25rem;
+}
+
+.actions {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 1.5rem;
+  gap: var(--space-xs) var(--space-lg);
+  margin: 0 0 var(--space-xl);
 }
 
-.profile-photo {
-  border-radius: 50%;
+.actions a:not(.button) {
+  padding-block: var(--space-sm);
 }
 
-.profile h1 {
+.button {
+  display: inline-flex;
+  align-items: center;
+  min-height: 48px;
+  padding-inline: var(--space-lg);
+  border-radius: 999px;
+  background: var(--color-accent);
+  color: var(--color-accent-ink);
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.button:hover {
+  background: var(--color-accent-hover);
+}
+
+.hero-photo {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 4 / 5;
+  object-fit: cover;
+  border-radius: var(--radius-photo) var(--radius-photo) 0 0;
+}
+
+.year {
+  padding-block: var(--space-xl) var(--space-2xl);
+}
+
+.year h2 {
+  margin: 0 0 var(--space-lg);
+  font-size: clamp(2rem, 4vw, 2.6rem);
+  line-height: 1.1;
+  font-variant-numeric: tabular-nums;
+}
+
+.year-foot {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: var(--space-xs) var(--space-lg);
+  margin-block-start: var(--space-sm);
+  color: var(--color-field-muted);
+  font-size: 0.875rem;
+}
+
+.year-foot p {
   margin: 0;
 }
 
-.headline {
-  margin: 0;
-  font-size: 1.25rem;
+@media (max-width: 48rem) {
+  .hero {
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--space-lg);
+  }
+
+  .hero-photo {
+    grid-row: 1;
+    width: 10rem;
+    aspect-ratio: 1;
+    border-radius: var(--radius-photo);
+  }
 }
 
 .contributions {
@@ -145,14 +242,18 @@ main {
 }
 
 .calendar-scroll {
+  container-type: inline-size;
   overflow-x: auto;
   overflow-y: hidden;
-  padding: 4px;
+  padding: var(--space-2xs);
 }
 
 .calendar {
-  /* Keep 0.75rem days; the wrapper scrolls on narrow screens. */
+  /* Days grow with the space (53 weeks plus the day labels), 10 to 18px; the wrapper
+     scrolls sideways when even 10px days do not fit. */
+  --cell: clamp(10px, calc((100cqi - 2rem - 170px) / 53), 18px);
   width: max-content;
+  color: var(--color-field-muted);
   border-spacing: 3px;
   font-size: 0.75rem;
   line-height: 1;
@@ -179,12 +280,21 @@ main {
   color: transparent;
 }
 
-.calendar td,
-.swatch {
-  width: 0.75rem;
-  height: 0.75rem;
+.calendar tbody th {
+  width: 2rem;
+}
+
+.calendar td {
+  width: var(--cell);
+  height: var(--cell);
   padding: 0;
-  border-radius: 2px;
+  border-radius: 50%;
+}
+
+.swatch {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
 }
 
 [data-level='0'] { background: var(--level-0); }
@@ -222,9 +332,7 @@ main {
   display: inline-block;
 }
 
-.hint {
-  font-size: 0.875rem;
-}
+
 
 .muted {
   color: var(--color-muted);
