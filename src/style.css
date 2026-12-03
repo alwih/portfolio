@@ -249,9 +249,9 @@ h2 {
 }
 
 .calendar {
-  /* Days grow with the space (53 weeks plus the day labels), 10 to 18px; the wrapper
-     scrolls sideways when even 10px days do not fit. */
-  --cell: clamp(10px, calc((100cqi - 2rem - 170px) / 53), 18px);
+  /* Days grow with the space (53 weeks plus the day labels), 12 to 18px; 12px matches
+     the label line, so dots stay round. The wrapper scrolls when 12px days do not fit. */
+  --cell: clamp(12px, calc((100cqi - 2rem - 170px) / 53), 18px);
   width: max-content;
   color: var(--color-field-muted);
   border-spacing: 3px;
@@ -260,6 +260,7 @@ h2 {
 }
 
 .calendar th {
+  padding: 0;
   font-weight: normal;
   text-align: start;
   white-space: nowrap;
@@ -371,6 +372,10 @@ a {
   display: grid;
   grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr);
   gap: var(--space-lg) var(--space-2xl);
+}
+
+.about h2 {
+  margin: 0;
 }
 
 .about-text p {
