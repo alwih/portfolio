@@ -12,7 +12,7 @@
   <body>
     <header class="topbar">
       <div class="container topbar-inner">
-        <button id="theme-toggle" class="theme-toggle" type="button" aria-pressed="false">
+        <button id="theme-toggle" class="pill-toggle" type="button" aria-pressed="false">
           Dark theme
         </button>
       </div>
@@ -37,10 +37,11 @@
           />
         </section>
 
-        <section class="year container contributions" aria-labelledby="contributions-title">
+        <section id="contributions" class="year container contributions" aria-labelledby="contributions-title">
           <h2 id="contributions-title">
             <span id="contributions-total"></span> contributions in the last year
           </h2>
+          <div class="calendar-3d" id="calendar-3d"></div>
           <div class="calendar-scroll">
             <table
               id="calendar"
@@ -53,8 +54,13 @@
           <div class="tooltip" id="calendar-tooltip" aria-hidden="true" hidden></div>
           <div class="year-foot">
             <p id="calendar-help" class="hint">
+              <span class="hint-3d" aria-hidden="true">Hover or tap a bar to see its day.</span>
+              <span class="hint-3d hint-turn" aria-hidden="true">Drag to turn the chart.</span>
               Arrow keys move between days. Home and End go to the start and end of a row.
             </p>
+            <button id="view-toggle" class="pill-toggle" type="button" aria-pressed="false" hidden>
+              3D view
+            </button>
             <div class="legend" aria-hidden="true">
               <span>Less</span>
               <span class="swatch" data-level="0"></span>

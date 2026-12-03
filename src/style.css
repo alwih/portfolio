@@ -217,9 +217,65 @@ h2 {
   line-height: 1;
 }
 
+/* 3D view: the chart shows, and the grid stays focusable but only visually hidden, so
+   keyboard and screen-reader users keep the grid (their focused day lights up a bar). */
+.calendar-3d {
+  display: none;
+  height: var(--chart-height);
+}
+
+/* Where 3D is the default, the grid sits in a box of the chart's height, so switching to
+   the chart does not push the page down. */
+.contributions {
+  --chart-height: clamp(200px, 20vw, 280px);
+}
+
+.has-3d .calendar-scroll {
+  min-height: var(--chart-height);
+}
+
+.calendar-3d canvas {
+  display: block;
+  cursor: grab;
+}
+
+.calendar-3d canvas:active {
+  cursor: grabbing;
+}
+
+.is-3d .calendar-3d {
+  display: block;
+}
+
+.is-3d .calendar-scroll {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  min-height: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.hint-3d {
+  display: none;
+}
+
+.is-3d .hint-3d {
+  display: inline;
+}
+
+/* Turning the chart is a mouse gesture; on touch a drag scrolls the page. */
+@media (pointer: coarse) {
+  .is-3d .hint-turn {
+    display: none;
+  }
+}
+
 .year-foot {
   display: flex;
   flex-wrap: wrap;
+  align-items: center;
   justify-content: space-between;
   gap: var(--space-xs) var(--space-lg);
   margin-block-start: var(--space-sm);
@@ -228,8 +284,10 @@ h2 {
 }
 
 .year-foot p {
+  flex: 1 1 20rem;
   margin: 0;
 }
+
 
 @media (max-width: 48rem) {
   .hero {
@@ -523,23 +581,24 @@ footer p {
 }
 
 
-.theme-toggle {
+/* On/off text buttons on the field: theme and 3D view. */
+.pill-toggle {
   min-height: 44px;
   padding: var(--space-xs) var(--space-md);
   border: 1px solid currentColor;
   border-radius: var(--radius-pill);
   background: transparent;
-  color: inherit;
+  color: var(--color-field-ink);
   font: inherit;
   font-size: 0.875rem;
   cursor: pointer;
 }
 
-.theme-toggle:hover {
+.pill-toggle:hover {
   border-color: var(--color-accent);
 }
 
 /* Pressed reads as a second ring, never a fill: the page keeps one filled button. */
-.theme-toggle[aria-pressed='true'] {
+.pill-toggle[aria-pressed='true'] {
   box-shadow: inset 0 0 0 1px currentColor;
 }
