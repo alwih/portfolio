@@ -40,6 +40,31 @@
           same goal.
         </p>
       </section>
+
+      <section class="contributions" aria-labelledby="contributions-title">
+        <h2 id="contributions-title">Contributions</h2>
+        <p id="contributions-total"></p>
+        <div class="calendar-scroll">
+          <table
+            id="calendar"
+            class="calendar"
+            role="grid"
+            aria-labelledby="contributions-title"
+            aria-describedby="contributions-total calendar-help"
+          ></table>
+        </div>
+        <div class="tooltip" id="calendar-tooltip" aria-hidden="true" hidden></div>
+        <div class="legend" aria-hidden="true">
+          <span>Less</span>
+          <span class="swatch" data-level="0"></span>
+          <span class="swatch" data-level="1"></span>
+          <span class="swatch" data-level="2"></span>
+          <span class="swatch" data-level="3"></span>
+          <span class="swatch" data-level="4"></span>
+          <span>More</span>
+        </div>
+        <p id="calendar-help" class="hint">Use the arrow keys to move between days.</p>
+      </section>
     </main>
   </body>
 </html>

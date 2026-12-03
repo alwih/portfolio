@@ -33,3 +33,104 @@ main {
   margin: 0;
   font-size: 1.25rem;
 }
+
+/* Contribution calendar: one green ramp, light to dark (GitHub's levels). */
+:root {
+  --level-0: #ebedf0;
+  --level-1: #9be9a8;
+  --level-2: #40c463;
+  --level-3: #30a14e;
+  --level-4: #216e39;
+  --tooltip-bg: #1f2328;
+  --tooltip-fg: #ffffff;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --level-0: #161b22;
+    --level-1: #0e4429;
+    --level-2: #006d32;
+    --level-3: #26a641;
+    --level-4: #39d353;
+    --tooltip-bg: #f0f3f6;
+    --tooltip-fg: #1f2328;
+  }
+}
+
+.contributions {
+  position: relative;
+}
+
+.calendar-scroll {
+  overflow-x: auto;
+}
+
+.calendar {
+  border-spacing: 3px;
+  font-size: 0.75rem;
+  line-height: 1;
+}
+
+.calendar th {
+  font-weight: normal;
+  text-align: start;
+  white-space: nowrap;
+}
+
+.calendar thead th {
+  /* Month labels may be wider than one week column. */
+  max-width: 0.75rem;
+  overflow: visible;
+}
+
+.calendar th.quiet {
+  color: transparent;
+}
+
+.calendar td,
+.swatch {
+  width: 0.75rem;
+  height: 0.75rem;
+  padding: 0;
+  border-radius: 2px;
+}
+
+[data-level='0'] { background: var(--level-0); }
+[data-level='1'] { background: var(--level-1); }
+[data-level='2'] { background: var(--level-2); }
+[data-level='3'] { background: var(--level-3); }
+[data-level='4'] { background: var(--level-4); }
+
+.calendar td[data-level]:hover,
+.calendar td:focus-visible {
+  outline: 2px solid CanvasText;
+  outline-offset: 1px;
+}
+
+.tooltip {
+  position: absolute;
+  z-index: 1;
+  padding: 0.25rem 0.5rem;
+  border-radius: 4px;
+  background: var(--tooltip-bg);
+  color: var(--tooltip-fg);
+  font-size: 0.75rem;
+  white-space: nowrap;
+  pointer-events: none;
+}
+
+.legend {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 3px;
+  font-size: 0.75rem;
+}
+
+.legend .swatch {
+  display: inline-block;
+}
+
+.hint {
+  font-size: 0.875rem;
+}
