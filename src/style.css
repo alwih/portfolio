@@ -217,6 +217,69 @@ h2 {
   line-height: 1;
 }
 
+/* 3D view: the chart shows, and the grid stays focusable but only visually hidden, so
+   keyboard and screen-reader users keep the grid (their focused day lights up a bar). */
+.calendar-3d {
+  display: none;
+  height: clamp(160px, 24vw, 320px);
+}
+
+.calendar-3d canvas {
+  display: block;
+  cursor: grab;
+}
+
+.calendar-3d canvas:active {
+  cursor: grabbing;
+}
+
+.is-3d .calendar-3d {
+  display: block;
+}
+
+.is-3d .calendar-scroll {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.hint-3d {
+  display: none;
+}
+
+.is-3d .hint-3d {
+  display: inline;
+}
+
+/* Turning the chart is a mouse gesture; on touch a drag scrolls the page. */
+@media (pointer: coarse) {
+  .is-3d .hint-turn {
+    display: none;
+  }
+}
+
+.view-toggle {
+  min-height: 44px;
+  padding: var(--space-xs) var(--space-md);
+  border: 1px solid currentColor;
+  border-radius: var(--radius-pill);
+  background: transparent;
+  color: var(--color-field-ink);
+  font: inherit;
+  cursor: pointer;
+}
+
+.view-toggle:hover {
+  border-color: var(--color-accent);
+}
+
+.view-toggle[aria-pressed='true'] {
+  box-shadow: inset 0 0 0 1px currentColor;
+}
+
 .year-foot {
   display: flex;
   flex-wrap: wrap;
@@ -228,7 +291,12 @@ h2 {
 }
 
 .year-foot p {
+  flex: 1 1 20rem;
   margin: 0;
+}
+
+.year-foot {
+  align-items: center;
 }
 
 @media (max-width: 48rem) {

@@ -1,4 +1,5 @@
 import { renderCalendar } from './calendar';
+import { setUpCalendarViews } from './calendar-views';
 import { github } from './github';
 import { overallShares, renderRepos, renderShares } from './repos';
 import { setUpThemeToggle } from './theme';
@@ -9,7 +10,16 @@ setUpThemeToggle(byId<HTMLButtonElement>('theme-toggle'));
 
 const { calendar, repos } = github;
 byId('contributions-total').textContent = calendar.total.toLocaleString('en-US');
-renderCalendar(byId<HTMLTableElement>('calendar'), byId('calendar-tooltip'), calendar.weeks);
+const table = byId<HTMLTableElement>('calendar');
+const calendarView = renderCalendar(table, byId('calendar-tooltip'), calendar.weeks);
+setUpCalendarViews(
+  byId('contributions'),
+  byId('calendar-3d'),
+  table,
+  byId<HTMLButtonElement>('view-toggle'),
+  calendar.weeks,
+  calendarView,
+);
 
 byId('repo-count').textContent = String(repos.length);
 byId('languages-overall').append(renderShares(overallShares(repos)));
