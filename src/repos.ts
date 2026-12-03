@@ -1,6 +1,7 @@
 // Repository cards with each repo's language share, plus an overall summary in which
 // every repo with language data counts equally.
 import type { Repo } from './github';
+import { isUiPathRepo, UIPATH, uipathLogo } from './uipath';
 
 export interface Share {
   name: string;
@@ -32,6 +33,7 @@ export function toShares(items: { name: string; color: string | null; weight: nu
 }
 
 export function repoShares(repo: Repo): Share[] {
+  if (isUiPathRepo(repo.languages.length, repo.description)) return [{ ...UIPATH, percent: 100 }];
   return toShares(repo.languages.map((l) => ({ name: l.name, color: l.color, weight: l.size })));
 }
 
@@ -74,7 +76,11 @@ export function renderShares(shares: Share[]): HTMLElement {
     const item = el('li');
     const dot = el('span', 'share-dot');
     dot.style.backgroundColor = color;
-    item.append(dot, el('span', 'share-name', share.name), el('span', 'share-percent', `${share.percent.toFixed(1)}%`));
+    item.append(
+      share.name === UIPATH.name ? uipathLogo() : dot,
+      el('span', 'share-name', share.name),
+      el('span', 'share-percent', `${share.percent.toFixed(1)}%`),
+    );
     list.append(item);
   }
   wrap.append(bar, list);
