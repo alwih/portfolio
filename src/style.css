@@ -322,3 +322,20 @@ footer {
   padding: 0 1rem 2rem;
   font-size: 0.875rem;
 }
+
+.theme-toggle {
+  min-height: 44px;
+  padding: var(--space-xs) var(--space-md);
+  border: 1px solid currentColor;
+  border-radius: 999px;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  font-size: 0.875rem;
+  cursor: pointer;
+}
+
+.theme-toggle[aria-pressed='true'] {
+  background: var(--color-field-ink);
+  color: var(--color-field);
+}
