@@ -6,14 +6,14 @@ import { isUiPathRepo, UIPATH, uipathLogo } from './uipath';
 export interface Share {
   name: string;
   color: string | null;
-  percent: number; // one decimal; the shares of one list add up to exactly 100
+  percent: number; // one decimal; the shares of one list add up to exactly 100; 0 shows as <0.1%
 }
 
 const FALLBACK_COLOR = '#8b949e';
 const dateFormat = new Intl.DateTimeFormat('en-US', { month: 'short', day: 'numeric', year: 'numeric' });
 
 /** Turns weights into percentages with one decimal that add up to 100 (largest remainder). */
-export function toShares(items: { name: string; color: string | null; weight: number }[]): Share[] {
+function toShares(items: { name: string; color: string | null; weight: number }[]): Share[] {
   const total = items.reduce((sum, item) => sum + item.weight, 0);
   if (total === 0) return [];
   const exact = items.map((item) => ({ ...item, tenths: (item.weight / total) * 1000 }));
@@ -28,11 +28,10 @@ export function toShares(items: { name: string; color: string | null; weight: nu
   }
   return exact
     .map((item, i) => ({ name: item.name, color: item.color, percent: (floored[i] ?? 0) / 10 }))
-    .filter((share) => share.percent > 0)
     .sort((a, b) => b.percent - a.percent);
 }
 
-export function repoShares(repo: Repo): Share[] {
+function repoShares(repo: Repo): Share[] {
   if (isUiPathRepo(repo.languages.length, repo.description)) return [{ ...UIPATH, percent: 100 }];
   return toShares(repo.languages.map((l) => ({ name: l.name, color: l.color, weight: l.size })));
 }
@@ -79,7 +78,7 @@ export function renderShares(shares: Share[]): HTMLElement {
     item.append(
       share.name === UIPATH.name ? uipathLogo() : dot,
       el('span', 'share-name', share.name),
-      el('span', 'share-percent', `${share.percent.toFixed(1)}%`),
+      el('span', 'share-percent', share.percent > 0 ? `${share.percent.toFixed(1)}%` : '<0.1%'),
     );
     list.append(item);
   }
