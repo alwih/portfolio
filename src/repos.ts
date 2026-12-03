@@ -9,7 +9,7 @@ export interface Share {
   percent: number; // one decimal; the shares of one list add up to exactly 100; 0 shows as <0.1%
 }
 
-const FALLBACK_COLOR = '#8b949e';
+const FALLBACK_COLOR = 'var(--color-muted)'; // a language GitHub has no colour for
 const dateFormat = new Intl.DateTimeFormat('en-US', { month: 'short', day: 'numeric', year: 'numeric' });
 
 /** Turns weights into percentages with one decimal that add up to 100 (largest remainder). */
@@ -94,9 +94,9 @@ export function renderRepos(list: HTMLElement, repos: Repo[]): void {
     link.href = repo.url;
     title.append(link);
 
-    const meta = el('p', 'muted');
-    const stars = `${repo.stars} star${repo.stars === 1 ? '' : 's'}`;
-    meta.textContent = `${stars} · Updated ${dateFormat.format(new Date(repo.pushedAt))}`;
+    const meta = el('p', 'repo-meta muted');
+    meta.append(el('span', undefined, `Updated ${dateFormat.format(new Date(repo.pushedAt))}`));
+    if (repo.stars > 0) meta.append(el('span', undefined, `${repo.stars} star${repo.stars === 1 ? '' : 's'}`));
 
     card.append(title);
     if (repo.description) card.append(el('p', 'repo-description', repo.description));
