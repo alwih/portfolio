@@ -8,10 +8,13 @@ Personal portfolio of Alwi Hassan, QA Engineer (manual and automation testing).
 
 - **Profile**: photo from GitHub, name, headline and a short about text, on a navy field that
   opens the page.
-- **Contribution calendar**: the last year of GitHub contributions as amber dots on the same
-  field. Hover or focus a day to see how many contributions it has; arrow keys, Home and End move
-  between days like any data grid. Days grow with the screen; on a phone the grid scrolls sideways
-  and opens at the latest weeks. *(3D bars come in phase 3.)*
+- **Contribution calendar in 3D**: the last year of GitHub contributions as 3D bars on the same
+  field, one bar per day, taller for busier days. Hover a bar (or tap it on a phone) to see how
+  many contributions that day has; drag with a mouse to tilt and turn it a little. The **3D view** button
+  switches to a flat grid of amber dots and back. The grid is also the keyboard and screen-reader
+  path: Tab to it and use the arrow keys, Home and End; in 3D the focused day's bar lights up.
+  Phones show the grid only (the whole year in 3D is too small to read or tap there), and so do
+  browsers without WebGL2; three.js is then never downloaded.
 - **Repositories**: every public repo with its description, last update, stars (when there are
   any) and the share of each language in percent (one decimal, adds up to 100). UiPath projects,
   which GitHub counts no code language for, show as UiPath 100% with the UiPath logo. A summary
@@ -28,7 +31,7 @@ Personal portfolio of Alwi Hassan, QA Engineer (manual and automation testing).
 |---|---|
 | Build | Vite 8 + TypeScript 7, no UI framework |
 | Type | Gloock (display) and Figtree (body), self-hosted, SIL Open Font License |
-| 3D | Three.js (WebGL), from phase 3 |
+| 3D | Three.js 0.187 (WebGL2), loaded only when the 3D view shows (its own chunk) |
 | Data | GitHub GraphQL API, read at build time and bundled; the page makes no GitHub requests |
 | Hosting | GitHub Pages, deployed by GitHub Actions |
 
@@ -77,6 +80,8 @@ src/
   main.ts                  fills the sections from the GitHub data
   github.ts                types for the data and the build-time import
   calendar.ts              contribution grid, keyboard moves, tooltip
+  calendar3d.ts            3D bars (Three.js): colours from tokens, hover/tap, focus marker
+  calendar-views.ts        3D/grid switch, WebGL2 check, lazy loading
   repos.ts                 repo cards, language shares, overall summary
   uipath.ts                UiPath logo and the rule for UiPath repos
   theme.ts                 light/dark toggle
@@ -97,6 +102,6 @@ scripts/
 | 0 | Repository setup: `.gitignore`, README | `master` | Done |
 | 1 | All features with a plain look, deploy to GitHub Pages | `feat/initial-site` | Done |
 | 2 | Visual design: type, colour, layout, light and dark theme | `feat/visual-design` | Done |
-| 3 | 3D contribution chart with hover detail | `feat/contributions-3d` | Next |
-| 4 | Motion and micro-interactions | `feat/motion` | Planned |
+| 3 | 3D contribution chart with hover detail | `feat/contributions-3d` | Done |
+| 4 | Motion and micro-interactions | `feat/motion` | Next |
 | 5 | Accessibility, performance and security review | `chore/quality-audit` | Planned |
