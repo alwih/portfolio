@@ -3,7 +3,7 @@ node_modules/
 dist/
 
 # Data built from the GitHub API at build time
-public/data/github.json
+src/data/github.json
 
 # Environment / secrets
 .env
