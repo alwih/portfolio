@@ -16,13 +16,92 @@
 }
 
 :root {
-  color-scheme: light dark;
+  color-scheme: light;
   --font-display: 'Gloock', Georgia, serif;
   --font-body: 'Figtree', ui-sans-serif, sans-serif;
+
+  /* Navy field for the first screen (both modes), paper below it (flips in dark). */
+  --color-field: oklch(27% 0.06 262);
+  --color-field-ink: oklch(95% 0.012 262);
+  --color-field-muted: oklch(78% 0.03 262);
+  --color-paper: oklch(97% 0.006 262);
+  --color-paper-2: oklch(94% 0.01 262);
+  --color-ink: oklch(21% 0.03 262);
+  --color-muted: oklch(46% 0.025 262);
+  --color-rule: oklch(88% 0.012 262);
+  --color-accent: oklch(80% 0.15 75);
+  --color-accent-ink: oklch(22% 0.04 75);
+  --color-focus: oklch(52% 0.13 70);
+  --color-focus-on-field: oklch(82% 0.14 75);
+  --color-plate: oklch(99% 0.003 262);
+
+  /* Calendar: one amber hue, light to dark contrast against the navy field. */
+  --level-0: oklch(34% 0.05 262);
+  --level-1: oklch(50% 0.08 75);
+  --level-2: oklch(63% 0.12 75);
+  --level-3: oklch(74% 0.14 75);
+  --level-4: oklch(85% 0.15 80);
+
+  --space-3xs: 2px;
+  --space-2xs: 4px;
+  --space-xs: 8px;
+  --space-sm: 12px;
+  --space-md: 16px;
+  --space-lg: 24px;
+  --space-xl: 40px;
+  --space-2xl: 64px;
+  --space-3xl: 96px;
+
+  --radius-panel: 16px;
+  --radius-photo: 24px;
+  --container: 76rem;
+  --gutter: var(--space-xl);
+}
+
+/* Dark: chosen by the toggle (data-mode) or, without a choice, by the OS. */
+:root[data-mode='dark'] {
+  color-scheme: dark;
+  --color-field: oklch(20% 0.045 262);
+  --color-paper: oklch(15% 0.015 262);
+  --color-paper-2: oklch(19% 0.02 262);
+  --color-ink: oklch(94% 0.01 262);
+  --color-muted: oklch(74% 0.02 262);
+  --color-rule: oklch(29% 0.02 262);
+  --color-accent: oklch(82% 0.13 75);
+  --color-focus: oklch(82% 0.14 75);
+  --level-0: oklch(27% 0.04 262);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-mode]) {
+    color-scheme: dark;
+    --color-field: oklch(20% 0.045 262);
+    --color-paper: oklch(15% 0.015 262);
+    --color-paper-2: oklch(19% 0.02 262);
+    --color-ink: oklch(94% 0.01 262);
+    --color-muted: oklch(74% 0.02 262);
+    --color-rule: oklch(29% 0.02 262);
+    --color-accent: oklch(82% 0.13 75);
+    --color-focus: oklch(82% 0.14 75);
+    --level-0: oklch(27% 0.04 262);
+  }
+}
+
+@media (max-width: 40rem) {
+  :root {
+    --gutter: var(--space-md);
+  }
+}
+
+html,
+body {
+  overflow-x: clip;
 }
 
 body {
   margin: 0;
+  background: var(--color-paper);
+  color: var(--color-ink);
   font: 400 1.0625rem/1.55 var(--font-body);
   font-synthesis: none;
   text-wrap: pretty;
@@ -59,29 +138,6 @@ main {
 .headline {
   margin: 0;
   font-size: 1.25rem;
-}
-
-/* Contribution calendar: one green ramp, light to dark (GitHub's levels). */
-:root {
-  --level-0: #ebedf0;
-  --level-1: #9be9a8;
-  --level-2: #40c463;
-  --level-3: #30a14e;
-  --level-4: #216e39;
-  --tooltip-bg: #1f2328;
-  --tooltip-fg: #ffffff;
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --level-0: #161b22;
-    --level-1: #0e4429;
-    --level-2: #006d32;
-    --level-3: #26a641;
-    --level-4: #39d353;
-    --tooltip-bg: #f0f3f6;
-    --tooltip-fg: #1f2328;
-  }
 }
 
 .contributions {
@@ -137,19 +193,18 @@ main {
 [data-level='3'] { background: var(--level-3); }
 [data-level='4'] { background: var(--level-4); }
 
-.calendar td[data-level]:hover,
-.calendar td:focus-visible {
-  outline: 2px solid CanvasText;
+.calendar td[data-level]:hover {
+  outline: 2px solid var(--color-field-ink);
   outline-offset: 1px;
 }
 
 .tooltip {
   position: absolute;
-  z-index: 1;
-  padding: 0.25rem 0.5rem;
-  border-radius: 4px;
-  background: var(--tooltip-bg);
-  color: var(--tooltip-fg);
+  z-index: 600;
+  padding: var(--space-2xs) var(--space-xs);
+  border-radius: 6px;
+  background: var(--color-paper);
+  color: var(--color-ink);
   font-size: 0.75rem;
   white-space: nowrap;
   pointer-events: none;
@@ -172,7 +227,18 @@ main {
 }
 
 .muted {
-  opacity: 0.75;
+  color: var(--color-muted);
+}
+
+a {
+  color: inherit;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.2em;
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-focus);
+  outline-offset: 2px;
 }
 
 .repo-list {
@@ -185,8 +251,8 @@ main {
 
 .repo {
   padding: 1rem;
-  border: 1px solid color-mix(in srgb, CanvasText 20%, transparent);
-  border-radius: 6px;
+  border-radius: var(--radius-panel);
+  background: var(--color-paper-2);
 }
 
 .repo h3 {
@@ -226,7 +292,7 @@ main {
 }
 
 .share-percent {
-  opacity: 0.75;
+  color: var(--color-muted);
   font-variant-numeric: tabular-nums;
 }
 
@@ -234,7 +300,7 @@ main {
   width: 3.25rem;
   height: 1.2rem;
   border-radius: 3px;
-  background: #ffffff;
+  background: var(--color-plate);
 }
 
 .contact {
