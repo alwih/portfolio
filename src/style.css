@@ -13,3 +13,23 @@ main {
   margin-inline: auto;
   padding: 1.5rem 1rem 4rem;
 }
+
+.profile {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 1.5rem;
+}
+
+.profile-photo {
+  border-radius: 50%;
+}
+
+.profile h1 {
+  margin: 0;
+}
+
+.headline {
+  margin: 0;
+  font-size: 1.25rem;
+}
