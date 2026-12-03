@@ -77,6 +77,9 @@ export function renderCalendar(table: HTMLTableElement, tooltip: HTMLElement, we
   // Cells were created week by week, so cells[i] is days[i] in date order.
   const latest = cells.at(-1);
   if (latest) latest.tabIndex = 0;
+  // On narrow screens the grid scrolls sideways; open it at the latest weeks.
+  const scroller = table.parentElement;
+  if (scroller) scroller.scrollLeft = scroller.scrollWidth;
 
   const show = (cell: HTMLTableCellElement) => {
     const day = days[Number(cell.dataset.index)];
