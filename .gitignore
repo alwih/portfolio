@@ -1,0 +1,29 @@
+# Dependencies and build output
+node_modules/
+dist/
+
+# Data built from the GitHub API at build time
+public/data/github.json
+
+# Environment / secrets
+.env
+.env.*
+!.env.example
+
+# Logs
+*.log
+npm-debug.log*
+
+# OS / editor
+.DS_Store
+.vscode/
+.idea/
+*.swp
+
+# Local planning, design notes and review captures
+docs/plan*.md
+DESIGN.md
+.review/
+
+# Claude Code: local settings, agents and skills
+.claude/
