@@ -1,11 +1,38 @@
+/* Self-hosted, SIL Open Font License (see fonts/OFL-*.txt). */
+@font-face {
+  font-family: 'Gloock';
+  src: url('./fonts/gloock-latin-400-normal.woff2') format('woff2');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Figtree';
+  src: url('./fonts/figtree-latin-wght-normal.woff2') format('woff2');
+  font-weight: 300 900;
+  font-style: normal;
+  font-display: swap;
+}
+
 :root {
   color-scheme: light dark;
-  font-family: system-ui, sans-serif;
-  line-height: 1.5;
+  --font-display: 'Gloock', Georgia, serif;
+  --font-body: 'Figtree', ui-sans-serif, sans-serif;
 }
 
 body {
   margin: 0;
+  font: 400 1.0625rem/1.55 var(--font-body);
+  font-synthesis: none;
+  text-wrap: pretty;
+}
+
+h1,
+h2 {
+  font-family: var(--font-display);
+  font-weight: 400;
+  text-wrap: balance;
 }
 
 main {
