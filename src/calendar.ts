@@ -23,7 +23,17 @@ function describeDay(day: Day): string {
   return `${day.count} contribution${day.count === 1 ? '' : 's'} on ${when}`;
 }
 
-export function renderCalendar(table: HTMLTableElement, tooltip: HTMLElement, weeks: Day[][]): void {
+/** Where the tooltip points for a day: by default the day's cell; another view (the 3D chart)
+ * can point it at its own drawing of that day instead. */
+export type TooltipAnchor = (cell: HTMLTableCellElement) => DOMRect | null;
+
+export interface CalendarView {
+  show(cell: HTMLTableCellElement): void;
+  hide(): void;
+  setAnchor(anchor: TooltipAnchor | null): void;
+}
+
+export function renderCalendar(table: HTMLTableElement, tooltip: HTMLElement, weeks: Day[][]): CalendarView {
   // grid[row][col]: row 0-6 is Sunday to Saturday, col is the week; the first and last
   // weeks can be partial, so some slots are empty.
   const grid: (HTMLTableCellElement | null)[][] = WEEKDAYS.map(() => weeks.map(() => null));
@@ -97,14 +107,16 @@ export function renderCalendar(table: HTMLTableElement, tooltip: HTMLElement, we
   const scroller = table.parentElement;
   if (scroller) scroller.scrollLeft = scroller.scrollWidth;
 
+  let anchor: TooltipAnchor | null = null;
   const hide = () => {
     tooltip.hidden = true;
   };
   const show = (cell: HTMLTableCellElement) => {
+    const rect = anchor ? anchor(cell) : cell.getBoundingClientRect();
+    if (!rect) return hide();
     tooltip.textContent = cell.getAttribute('aria-label');
     tooltip.hidden = false;
     const box = tooltip.offsetParent?.getBoundingClientRect() ?? new DOMRect();
-    const rect = cell.getBoundingClientRect();
     const left = rect.left - box.left + rect.width / 2 - tooltip.offsetWidth / 2;
     const maxLeft = box.width - tooltip.offsetWidth;
     tooltip.style.left = `${Math.max(0, Math.min(left, maxLeft))}px`;
@@ -154,4 +166,12 @@ export function renderCalendar(table: HTMLTableElement, tooltip: HTMLElement, we
     next.scrollIntoView({ block: 'nearest', inline: 'nearest' });
     next.focus({ preventScroll: true });
   });
+
+  return {
+    show,
+    hide,
+    setAnchor(next) {
+      anchor = next;
+    },
+  };
 }
