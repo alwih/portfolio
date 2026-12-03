@@ -2,37 +2,93 @@
 
 Personal portfolio of Alwi Hassan, QA Engineer (manual and automation testing).
 
-**Live site:** https://alwih.github.io/portfolio/ *(goes live after the first site release)*
+**Live site:** https://alwih.github.io/portfolio/
 
 ## Features
 
-What the site will show:
-
 - **Profile**: photo from GitHub, name, headline and a short about text.
-- **Contribution calendar**: the last year of GitHub contributions, first as a 2D grid, then as
-  3D bars you can rotate. Hover or focus a day to see how many contributions it has.
+- **Contribution calendar**: the last year of GitHub contributions as a grid of days. Hover or
+  focus a day to see how many contributions it has; arrow keys, Home and End move between
+  days like any data grid. On a phone the
+  grid scrolls sideways and opens at the latest weeks. *(3D bars come in phase 3.)*
 - **Repositories**: every public repo with its description, stars, last update and the share of
-  each language in percent. UiPath projects show as UiPath with its logo.
+  each language in percent (one decimal, adds up to 100). UiPath projects, which GitHub counts no
+  code language for, show as UiPath 100% with the UiPath logo. A summary shows the languages
+  across all repos, each repo counting equally.
 - **Contact**: GitHub, LinkedIn and email.
+- **Fresh data**: the site is rebuilt every day, so the calendar and repo list stay current. The
+  footer says when the data was fetched.
 
 ## Tech stack
 
 | Part | Choice |
 |---|---|
-| Build | Vite + TypeScript, no UI framework |
-| 3D | Three.js (WebGL) |
-| Data | GitHub GraphQL API, read at build time; the page loads one static JSON file |
+| Build | Vite 8 + TypeScript 7, no UI framework |
+| 3D | Three.js (WebGL), from phase 3 |
+| Data | GitHub GraphQL API, read at build time and bundled; the page makes no GitHub requests |
 | Hosting | GitHub Pages, deployed by GitHub Actions |
 
-Dependencies are pinned to exact versions and checked with `npm audit` before every release.
+Dependencies are pinned to exact versions and checked with `npm audit` (0 vulnerabilities)
+before every release. Workflow actions are pinned by commit SHA.
+
+## Run it locally
+
+Needs Node.js 22.12 or newer (`.nvmrc` says 24).
+
+```bash
+npm ci
+npm run dev        # http://localhost:5173/portfolio/
+```
+
+Without a token the page uses sample data (`scripts/fixtures/github.sample.json`: the real public
+repo list with a made-up calendar), and the footer says so. To see your real data, export a
+GitHub token in your own shell before `npm run dev`; a fine-grained token with no extra
+permissions is enough for public data. Never commit it.
+
+Other scripts:
+
+```bash
+npm run build      # fetch data, type check, build into dist/
+npm run preview    # serve dist/ at http://localhost:4173/portfolio/
+npm run typecheck
+```
+
+## Deploy
+
+`.github/workflows/deploy.yml` builds and deploys on every push to `master`, once a day, and on
+demand (Actions → Deploy to GitHub Pages → Run workflow). The build step gets the job's own
+`GITHUB_TOKEN` to read public GitHub data; in CI a missing token fails the build instead of
+publishing sample data.
+
+One-time setup: repository **Settings → Pages → Source: GitHub Actions**.
+
+GitHub pauses scheduled workflows in a repository with no activity for 60 days; run the workflow
+by hand to start it again.
+
+## Project structure
+
+```
+index.html                 page markup: profile, about, sections, contact
+src/
+  main.ts                  fills the sections from the GitHub data
+  github.ts                types for the data and the build-time import
+  calendar.ts              contribution grid, keyboard moves, tooltip
+  repos.ts                 repo cards, language shares, overall summary
+  uipath.ts                UiPath logo and the rule for UiPath repos
+  style.css
+scripts/
+  fetch-github.mjs         GraphQL query -> src/data/github.json (git-ignored)
+  fixtures/github.sample.json
+.github/workflows/deploy.yml
+```
 
 ## Progress
 
 | Phase | What | Branch | Status |
 |---|---|---|---|
 | 0 | Repository setup: `.gitignore`, README | `master` | Done |
-| 1 | All features with a plain look, deploy to GitHub Pages | `feat/initial-site` | Next |
-| 2 | Visual design: type, colour, layout, light and dark theme | `feat/visual-design` | Planned |
+| 1 | All features with a plain look, deploy to GitHub Pages | `feat/initial-site` | Done |
+| 2 | Visual design: type, colour, layout, light and dark theme | `feat/visual-design` | Next |
 | 3 | 3D contribution chart with hover detail | `feat/contributions-3d` | Planned |
 | 4 | Motion and micro-interactions | `feat/motion` | Planned |
 | 5 | Accessibility, performance and security review | `chore/quality-audit` | Planned |
