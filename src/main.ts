@@ -11,3 +11,9 @@ renderCalendar(byId<HTMLTableElement>('calendar'), byId('calendar-tooltip'), cal
 
 byId('languages-overall').append(renderShares(overallShares(repos)));
 renderRepos(byId('repo-list'), repos);
+
+const updated = new Date(github.generatedAt).toLocaleDateString('en-US', { dateStyle: 'medium' });
+byId('data-note').textContent =
+  github.source === 'github'
+    ? `GitHub data updated ${updated}.`
+    : 'Showing sample data: the real GitHub data is fetched when the site is deployed.';
