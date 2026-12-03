@@ -13,6 +13,8 @@ const dateFormat = new Intl.DateTimeFormat('en-US', {
 const monthFormat = new Intl.DateTimeFormat('en-US', { month: 'short', timeZone: 'UTC' });
 const WEEKDAYS = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
 
+const TOOLTIP_GAP = 8; // px, --space-xs
+
 const toDate = (iso: string) => new Date(`${iso}T00:00:00Z`);
 
 function describeDay(day: Day): string {
@@ -106,7 +108,7 @@ export function renderCalendar(table: HTMLTableElement, tooltip: HTMLElement, we
     const left = rect.left - box.left + rect.width / 2 - tooltip.offsetWidth / 2;
     const maxLeft = box.width - tooltip.offsetWidth;
     tooltip.style.left = `${Math.max(0, Math.min(left, maxLeft))}px`;
-    tooltip.style.top = `${rect.top - box.top - tooltip.offsetHeight - 6}px`;
+    tooltip.style.top = `${rect.top - box.top - tooltip.offsetHeight - TOOLTIP_GAP}px`;
   };
   const dayCell = (target: EventTarget | null) =>
     target instanceof HTMLTableCellElement && target.dataset.row ? target : null;

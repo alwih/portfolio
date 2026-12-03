@@ -38,10 +38,10 @@
 
   /* Calendar: one amber hue, light to dark contrast against the navy field. */
   --level-0: oklch(34% 0.05 262);
-  --level-1: oklch(50% 0.08 75);
-  --level-2: oklch(63% 0.12 75);
-  --level-3: oklch(74% 0.14 75);
-  --level-4: oklch(85% 0.15 80);
+  --level-1: oklch(57% 0.09 75);
+  --level-2: oklch(67% 0.12 75);
+  --level-3: oklch(77% 0.14 75);
+  --level-4: oklch(87% 0.15 75);
 
   --space-3xs: 2px;
   --space-2xs: 4px;
@@ -53,7 +53,9 @@
   --space-2xl: 64px;
   --space-3xl: 96px;
 
+  --radius-small: 6px;
   --radius-panel: 16px;
+  --radius-pill: 999px;
   --radius-photo: 24px;
   --container: 76rem;
   --gutter: var(--space-xl);
@@ -178,7 +180,7 @@ h2 {
   align-items: center;
   min-height: 48px;
   padding-inline: var(--space-lg);
-  border-radius: 999px;
+  border-radius: var(--radius-pill);
   background: var(--color-accent);
   color: var(--color-accent-ink);
   font-weight: 700;
@@ -207,6 +209,12 @@ h2 {
   font-size: clamp(2rem, 4vw, 2.6rem);
   line-height: 1.1;
   font-variant-numeric: tabular-nums;
+}
+
+#contributions-total {
+  display: block;
+  font-size: 3.5rem;
+  line-height: 1;
 }
 
 .year-foot {
@@ -245,16 +253,17 @@ h2 {
   container-type: inline-size;
   overflow-x: auto;
   overflow-y: hidden;
-  padding: var(--space-2xs);
+  /* No inline padding: the sticky day labels must sit flush with the scroll edge. */
+  padding-block: var(--space-2xs);
 }
 
 .calendar {
   /* Days grow with the space (53 weeks plus the day labels), 12 to 18px; 12px matches
      the label line, so dots stay round. The wrapper scrolls when 12px days do not fit. */
-  --cell: clamp(12px, calc((100cqi - 2rem - 170px) / 53), 18px);
+  --cell: clamp(12px, calc((100cqi - 2rem - 220px) / 53), 18px);
   width: max-content;
   color: var(--color-field-muted);
-  border-spacing: 3px;
+  border-spacing: var(--space-2xs);
   font-size: 0.75rem;
   line-height: 1;
 }
@@ -281,8 +290,13 @@ h2 {
   color: transparent;
 }
 
-.calendar tbody th {
+.calendar tbody th,
+.calendar thead th:first-child {
+  position: sticky;
+  inset-inline-start: 0;
+  z-index: 1;
   width: 2rem;
+  background: var(--color-field);
 }
 
 .calendar td {
@@ -313,10 +327,10 @@ h2 {
   position: absolute;
   z-index: 600;
   padding: var(--space-2xs) var(--space-xs);
-  border-radius: 6px;
-  background: var(--color-paper);
-  color: var(--color-ink);
-  font-size: 0.75rem;
+  border-radius: var(--radius-small);
+  background: var(--color-field-ink);
+  color: var(--color-field);
+  font-size: 0.875rem;
   white-space: nowrap;
   pointer-events: none;
 }
@@ -325,8 +339,7 @@ h2 {
   display: flex;
   align-items: center;
   justify-content: flex-end;
-  gap: 3px;
-  font-size: 0.75rem;
+  gap: var(--space-2xs);
 }
 
 .legend .swatch {
@@ -343,6 +356,10 @@ a {
   color: inherit;
   text-decoration-thickness: 1px;
   text-underline-offset: 0.2em;
+}
+
+a:not(.button):hover {
+  text-decoration-thickness: 2px;
 }
 
 :focus-visible {
@@ -416,7 +433,7 @@ a {
 
 .repo h3 a {
   display: inline-block;
-  padding-block: var(--space-xs);
+  padding-block: var(--space-sm);
 }
 
 .repo p {
@@ -468,7 +485,7 @@ footer p {
   height: 10px;
   margin-block: var(--space-xs);
   overflow: hidden;
-  border-radius: 4px;
+  border-radius: var(--radius-pill);
 }
 
 .share-list {
@@ -501,7 +518,7 @@ footer p {
 .share-logo {
   width: 3.25rem;
   height: 1.2rem;
-  border-radius: 3px;
+  border-radius: var(--radius-small);
   background: var(--color-plate);
 }
 
@@ -510,7 +527,7 @@ footer p {
   min-height: 44px;
   padding: var(--space-xs) var(--space-md);
   border: 1px solid currentColor;
-  border-radius: 999px;
+  border-radius: var(--radius-pill);
   background: transparent;
   color: inherit;
   font: inherit;
@@ -518,7 +535,11 @@ footer p {
   cursor: pointer;
 }
 
+.theme-toggle:hover {
+  border-color: var(--color-accent);
+}
+
+/* Pressed reads as a second ring, never a fill: the page keeps one filled button. */
 .theme-toggle[aria-pressed='true'] {
-  background: var(--color-field-ink);
-  color: var(--color-field);
+  box-shadow: inset 0 0 0 1px currentColor;
 }

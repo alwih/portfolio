@@ -9,7 +9,7 @@ export interface Share {
   percent: number; // one decimal; the shares of one list add up to exactly 100; 0 shows as <0.1%
 }
 
-const FALLBACK_COLOR = '#8b949e';
+const FALLBACK_COLOR = 'var(--color-muted)'; // a language GitHub has no colour for
 const dateFormat = new Intl.DateTimeFormat('en-US', { month: 'short', day: 'numeric', year: 'numeric' });
 
 /** Turns weights into percentages with one decimal that add up to 100 (largest remainder). */
