@@ -63,6 +63,8 @@ main {
 
 .calendar-scroll {
   overflow-x: auto;
+  overflow-y: hidden;
+  padding: 4px;
 }
 
 .calendar {
@@ -133,4 +135,63 @@ main {
 
 .hint {
   font-size: 0.875rem;
+}
+
+.muted {
+  opacity: 0.75;
+}
+
+.repo-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 18rem), 1fr));
+  gap: 1rem;
+  padding: 0;
+  list-style: none;
+}
+
+.repo {
+  padding: 1rem;
+  border: 1px solid color-mix(in srgb, CanvasText 20%, transparent);
+  border-radius: 6px;
+}
+
+.repo h3 {
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+
+.share-bar {
+  display: flex;
+  gap: 2px;
+  height: 0.5rem;
+  margin-block: 0.5rem;
+  overflow: hidden;
+  border-radius: 4px;
+}
+
+.share-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem 1rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-size: 0.875rem;
+}
+
+.share-list li {
+  display: flex;
+  align-items: center;
+  gap: 0.375rem;
+}
+
+.share-dot {
+  width: 0.625rem;
+  height: 0.625rem;
+  border-radius: 50%;
+}
+
+.share-percent {
+  opacity: 0.75;
+  font-variant-numeric: tabular-nums;
 }
