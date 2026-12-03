@@ -6,7 +6,10 @@ import {
   BoxGeometry,
   Color,
   DirectionalLight,
+  EdgesGeometry,
   InstancedMesh,
+  LineBasicMaterial,
+  LineSegments,
   Mesh,
   MeshBasicMaterial,
   MeshLambertMaterial,
@@ -27,7 +30,7 @@ import type { Day } from './github';
 const BAR_WIDTH = 0.78; // of one grid step, so bars keep a gap
 const MIN_HEIGHT = 0.08; // a day with no contributions is a flat tile
 const MAX_HEIGHT = 3.2;
-const START = { polar: 0.95, azimuth: -0.12 }; // radians: looking down and a little from the left
+const START = { polar: 0.95, azimuth: -0.08 }; // radians: looking down and a little from the left
 
 interface Bar {
   cell: HTMLTableCellElement;
@@ -63,9 +66,11 @@ export function mountCalendar3D(
   const centreCol = (weeks.length - 1) / 2;
 
   const scene = new Scene();
-  // Soft light: tops close to the token colour, sides a step darker for depth.
-  scene.add(new AmbientLight(0xffffff, 1.1));
-  const sun = new DirectionalLight(0xffffff, 1.5);
+  // Neutral white light (not a surface colour). Lambert divides by pi, so ambient + sun on a
+  // top face (cos 0.89) sums to pi: tops show the token colour itself, and the lit front face
+  // (cos 0.38) comes out about 80% of it, one step darker for depth.
+  scene.add(new AmbientLight(0xffffff, 2.05));
+  const sun = new DirectionalLight(0xffffff, 1.24);
   sun.position.set(-4, 14, 6);
   scene.add(sun);
 
@@ -92,24 +97,27 @@ export function mountCalendar3D(
     barIndex.set(cell, i);
   });
 
-  // Colours come from the CSS tokens, so the chart follows the theme.
-  // The active day (hover, tap or keyboard focus) also gets a marker drawn over every other
-  // bar, so it stays visible even when bars in front of it hide it.
-  const marker = new Mesh(geometry, new MeshBasicMaterial({ depthTest: false, transparent: true, opacity: 0.9 }));
+  // The active day (hover, tap or keyboard focus) gets a marker drawn over every other bar, so
+  // it stays visible behind bars in front of it: a field-ink box with a field-coloured outline,
+  // which stands out from both the amber bars and the navy floor.
+  const marker = new Mesh(geometry, new MeshBasicMaterial({ depthTest: false }));
+  const outline = new LineSegments(new EdgesGeometry(geometry), new LineBasicMaterial({ depthTest: false }));
+  marker.add(outline);
   marker.renderOrder = 1;
+  outline.renderOrder = 2;
   marker.visible = false;
   scene.add(marker);
 
   const probe = document.createElement('canvas').getContext('2d', { willReadFrequently: true });
   const levels = [0, 1, 2, 3, 4].map(() => new Color());
-  const highlight = new Color();
   let active = -1;
+  // Colours come from the CSS tokens, so the chart follows the theme.
   const paint = () => {
     if (!probe) return;
     levels.forEach((color, level) => tokenColor(probe, host, `--level-${level}`, color));
-    tokenColor(probe, host, '--color-field-ink', highlight);
-    marker.material.color.copy(highlight);
-    bars.forEach((bar, i) => mesh.setColorAt(i, i === active ? highlight : (levels[bar.level] ?? levels[0]!)));
+    tokenColor(probe, host, '--color-field-ink', marker.material.color);
+    tokenColor(probe, host, '--color-field', outline.material.color);
+    bars.forEach((bar, i) => mesh.setColorAt(i, levels[bar.level] ?? levels[0]!));
     if (mesh.instanceColor) mesh.instanceColor.needsUpdate = true;
   };
   paint();
@@ -119,17 +127,19 @@ export function mountCalendar3D(
   renderer.domElement.setAttribute('aria-hidden', 'true');
   host.append(renderer.domElement);
 
-  const camera = new PerspectiveCamera(30, 1, 0.1, 500);
+  // A long lens: the chart is about six times wider than tall, so a wide one would bend the
+  // near end of a turned year out of the frame.
+  const camera = new PerspectiveCamera(14, 1, 0.1, 1000);
   const controls = new OrbitControls(camera, renderer.domElement);
   controls.target.set(0, 0.8, 0);
   controls.enableZoom = false; // the wheel keeps scrolling the page
   controls.enablePan = false;
-  // Limits keep the whole year in frame: a tilt from nearly top-down to a low view, and a
-  // turn of about 30 degrees each way.
-  controls.minPolarAngle = 0.45;
-  controls.maxPolarAngle = 1.2;
-  controls.minAzimuthAngle = -0.5;
-  controls.maxAzimuthAngle = 0.5;
+  // A small range on purpose: the chart is about six times wider than tall, so a bigger turn
+  // or a top-down tilt sets the year diagonally and the fit below would have to shrink it.
+  controls.minPolarAngle = 0.7;
+  controls.maxPolarAngle = 1.15;
+  controls.minAzimuthAngle = -0.15;
+  controls.maxAzimuthAngle = 0.15;
   // On touch screens a drag must scroll the page, so the chart only answers taps there.
   const coarse = window.matchMedia('(pointer: coarse)').matches;
   if (coarse) {
@@ -137,19 +147,54 @@ export function mountCalendar3D(
     renderer.domElement.style.touchAction = 'pan-x pan-y';
   }
 
-  const render = () => renderer.render(scene, camera);
+  // Nothing to draw while the 3D view is hidden (grid mode).
+  const render = () => {
+    if (host.clientWidth) renderer.render(scene, camera);
+  };
   controls.addEventListener('change', render);
+  // A turn moves the bars, so a tooltip pointing at the old spot goes.
+  controls.addEventListener('start', () => view.hide());
 
-  // Frame the whole year: back the camera off until 53 weeks fit the width.
+  // Frame the whole year from every angle the controls allow: find the closest distance at
+  // which all 8 corners of the year's box stay on screen at the tilt and turn limits.
+  const halfX = weeks.length / 2;
+  const corners = [-halfX, halfX].flatMap((x) =>
+    [0, MAX_HEIGHT + 0.3].flatMap((y) => [-3.5, 3.5].map((z) => new Vector3(x, y, z))),
+  );
+  const views = [controls.minPolarAngle, START.polar, controls.maxPolarAngle].flatMap((polar) =>
+    [controls.minAzimuthAngle, 0, controls.maxAzimuthAngle].map((azimuth) => ({ polar, azimuth })),
+  );
+  const probeCamera = new PerspectiveCamera();
+  const fitsAt = (distance: number) =>
+    views.every(({ polar, azimuth }) => {
+      probeCamera.position.setFromSpherical(new Spherical(distance, polar, azimuth)).add(controls.target);
+      probeCamera.lookAt(controls.target);
+      probeCamera.updateMatrixWorld();
+      return corners.every((corner) => {
+        const p = corner.clone().project(probeCamera);
+        return Math.abs(p.x) <= 0.97 && Math.abs(p.y) <= 0.95 && p.z < 1;
+      });
+    });
+  const fitDistance = () => {
+    probeCamera.fov = camera.fov;
+    probeCamera.aspect = camera.aspect;
+    probeCamera.updateProjectionMatrix();
+    let near = 5;
+    let far = 1000;
+    for (let step = 0; step < 24; step++) {
+      const mid = (near + far) / 2;
+      if (fitsAt(mid)) far = mid;
+      else near = mid;
+    }
+    return far;
+  };
   let framed = false;
   const fit = () => {
     const { clientWidth: width, clientHeight: height } = host;
     if (!width || !height) return;
     renderer.setSize(width, height);
     camera.aspect = width / height;
-    const halfH = Math.tan((camera.fov * Math.PI) / 360);
-    // The near end looms larger in perspective, so frame a little more than the year.
-    const distance = ((weeks.length / 2) * 1.04) / (halfH * camera.aspect) + 3;
+    const distance = fitDistance();
     const spherical = framed ? new Spherical().setFromVector3(camera.position.clone().sub(controls.target)) : null;
     const angles = spherical ? { polar: spherical.phi, azimuth: spherical.theta } : START;
     camera.position.setFromSpherical(new Spherical(distance, angles.polar, angles.azimuth)).add(controls.target);
@@ -169,8 +214,12 @@ export function mountCalendar3D(
       marker.position.set(bar.top.x, 0, bar.top.z);
       marker.scale.set(1, bar.height, 1);
     }
-    paint();
     render();
+  };
+  // The day focused in the grid, if any: the highlight falls back to it.
+  const focusedIndex = () => {
+    const focused = document.activeElement;
+    return focused instanceof HTMLTableCellElement ? (barIndex.get(focused) ?? -1) : -1;
   };
 
   // Hover (mouse) or tap (touch) a bar: same tooltip as the grid.
@@ -200,8 +249,15 @@ export function mountCalendar3D(
   });
   renderer.domElement.addEventListener('pointerleave', (event) => {
     if (event.pointerType !== 'mouse') return;
-    setActive(-1);
-    view.hide();
+    const index = focusedIndex();
+    setActive(index);
+    const bar = bars[index];
+    if (bar) view.show(bar.cell);
+    else view.hide();
+  });
+  // Escape closes the tooltip (calendar.ts); the lit bar goes with it.
+  document.addEventListener('keydown', (event) => {
+    if (event.key === 'Escape') setActive(-1);
   });
 
   // Keyboard: the hidden grid keeps focus; its focused day lights up here.
