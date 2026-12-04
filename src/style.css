@@ -635,7 +635,7 @@ footer p {
   border-radius: var(--radius-pill);
 }
 
-/* Each language bar draws from the left over the first 180px of scroll after it enters (a
+/* Each language bar draws from the left over the first 120px of scroll after it enters (a
    fixed distance, so bars near the page end finish on tall screens too), tied to the scrollbar (it
    runs back on the way up). Decorative, so browsers without scroll timelines and reduced
    motion just show the finished bar. */
@@ -644,18 +644,18 @@ footer p {
     .share-bar {
       animation: share-draw linear both;
       animation-timeline: view();
-      animation-range: entry 100% cover 180px;
+      animation-range: entry 100% cover 120px;
     }
   }
 }
 
 @keyframes share-draw {
   from {
-    clip-path: inset(0 100% 0 0);
+    clip-path: inset(0 100% 0 0 round var(--radius-pill));
   }
 
   to {
-    clip-path: inset(0);
+    clip-path: inset(0 round var(--radius-pill));
   }
 }
 
@@ -705,9 +705,8 @@ footer p {
   font: inherit;
   font-size: 0.875rem;
   cursor: pointer;
-  transition:
-    border-color var(--dur-out) var(--ease-out),
-    box-shadow var(--dur-out) var(--ease-out);
+  /* Only the border fades; the pressed ring is a state and appears at once. */
+  transition: border-color var(--dur-out) var(--ease-out);
 }
 
 .pill-toggle:hover {
