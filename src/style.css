@@ -32,6 +32,7 @@
   --color-accent: oklch(80% 0.15 75);
   --color-accent-ink: oklch(22% 0.04 75);
   --color-accent-hover: oklch(86% 0.13 78);
+  --color-accent-press: oklch(74% 0.15 72);
   --color-focus: oklch(52% 0.13 70);
   --color-focus-on-field: oklch(82% 0.14 75);
   --color-plate: oklch(99% 0.003 262);
@@ -57,6 +58,15 @@
   --radius-panel: 16px;
   --radius-pill: 999px;
   --radius-photo: 24px;
+
+  /* Motion: one UI ease-out for state changes, one gentler curve for entrances. Hover in is
+     a step slower than hover out; a press is the quickest. */
+  --ease-out: cubic-bezier(0.2, 0.8, 0.2, 1);
+  --ease-enter: cubic-bezier(0.16, 1, 0.3, 1);
+  --dur-in: 150ms;
+  --dur-out: 120ms;
+  --dur-press: 90ms;
+
   --container: 76rem;
   --gutter: var(--space-xl);
 }
@@ -187,8 +197,35 @@ h2 {
   text-decoration: none;
 }
 
+.button {
+  transition:
+    background-color var(--dur-out) var(--ease-out),
+    translate var(--dur-out) var(--ease-out),
+    scale var(--dur-out) var(--ease-out);
+}
+
 .button:hover {
   background: var(--color-accent-hover);
+  transition-duration: var(--dur-in);
+}
+
+/* A press always shows as a deeper tone; with motion allowed it also sinks. */
+.button:active {
+  background: var(--color-accent-press);
+  transition-duration: var(--dur-press);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  @media (hover: hover) and (pointer: fine) {
+    .button:hover {
+      translate: 0 -1px;
+    }
+  }
+
+  .button:active {
+    translate: 0 1px;
+    scale: 0.985;
+  }
 }
 
 .hero-photo {
@@ -391,6 +428,14 @@ h2 {
   font-size: 0.875rem;
   white-space: nowrap;
   pointer-events: none;
+  /* Fades in when shown; it only moves to the next day (no slide) and hides at once. */
+  transition: opacity var(--dur-in) var(--ease-out);
+}
+
+@starting-style {
+  .tooltip {
+    opacity: 0;
+  }
 }
 
 .legend {
@@ -414,10 +459,12 @@ a {
   color: inherit;
   text-decoration-thickness: 1px;
   text-underline-offset: 0.2em;
+  transition: text-decoration-thickness var(--dur-out) var(--ease-out);
 }
 
 a:not(.button):hover {
   text-decoration-thickness: 2px;
+  transition-duration: var(--dur-in);
 }
 
 :focus-visible {
@@ -592,10 +639,14 @@ footer p {
   font: inherit;
   font-size: 0.875rem;
   cursor: pointer;
+  transition:
+    border-color var(--dur-out) var(--ease-out),
+    box-shadow var(--dur-out) var(--ease-out);
 }
 
 .pill-toggle:hover {
   border-color: var(--color-accent);
+  transition-duration: var(--dur-in);
 }
 
 /* Pressed reads as a second ring, never a fill: the page keeps one filled button. */
