@@ -228,13 +228,55 @@ h2 {
   }
 }
 
+/* The frame holds the photo's shape, so the photo can settle inside it. */
 .hero-photo {
+  aspect-ratio: 4 / 5;
+  overflow: clip;
+  border-radius: var(--radius-photo) var(--radius-photo) 0 0;
+}
+
+.hero-photo img {
   display: block;
   width: 100%;
-  height: auto;
-  aspect-ratio: 4 / 5;
+  height: 100%;
   object-fit: cover;
-  border-radius: var(--radius-photo) var(--radius-photo) 0 0;
+}
+
+/* Entrance, once on load: the name rises, then the line and actions under it; the photo is
+   never hidden, it only settles. Without motion (or before CSS) the hero simply stands. */
+@media (prefers-reduced-motion: no-preference) {
+  .hero h1,
+  .sub,
+  .actions {
+    animation: hero-rise 700ms var(--ease-enter) backwards;
+  }
+
+  .sub {
+    animation-duration: 520ms;
+    animation-delay: 280ms;
+  }
+
+  .actions {
+    animation-duration: 520ms;
+    animation-delay: 340ms;
+  }
+
+  .hero-photo img {
+    animation: hero-settle 1100ms var(--ease-enter) backwards;
+  }
+}
+
+@keyframes hero-rise {
+  from {
+    opacity: 0;
+    translate: 0 12px;
+  }
+}
+
+@keyframes hero-settle {
+  from {
+    scale: 1.04;
+  }
 }
 
 .year {
