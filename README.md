@@ -22,6 +22,11 @@ Personal portfolio of Alwi Hassan, QA Engineer (manual and automation testing).
 - **Contact**: email, LinkedIn and GitHub.
 - **Light and dark theme**: follows the device setting; the "Dark theme" button overrides it and
   the choice is remembered on that device.
+- **Motion**: the name and photo arrive once on load; the first time the 3D chart is on screen
+  its bars rise from the floor, week by week, as the year ran; language bars draw in as they
+  scroll into view; buttons and links answer hover and press; switching the theme cross-fades
+  the page. With the device's "reduce motion" setting on, nothing moves: the page stands as it
+  ends, and colour feedback stays.
 - **Fresh data**: the site is rebuilt every day, so the calendar and repo list stay current. The
   footer says when the data was fetched.
 
@@ -33,6 +38,7 @@ Personal portfolio of Alwi Hassan, QA Engineer (manual and automation testing).
 | Type | Gloock (display) and Figtree (body), self-hosted, SIL Open Font License |
 | 3D | Three.js 0.187 (WebGL2), loaded only when the 3D view shows (its own chunk) |
 | Data | GitHub GraphQL API, read at build time and bundled; the page makes no GitHub requests |
+| Motion | CSS transitions and keyframes, scroll-driven animations (`animation-timeline: view()`), view transitions; no animation library |
 | Hosting | GitHub Pages, deployed by GitHub Actions |
 
 Dependencies are pinned to exact versions and checked with `npm audit` (0 vulnerabilities)
@@ -80,12 +86,12 @@ src/
   main.ts                  fills the sections from the GitHub data
   github.ts                types for the data and the build-time import
   calendar.ts              contribution grid, keyboard moves, tooltip
-  calendar3d.ts            3D bars (Three.js): colours from tokens, hover/tap, focus marker
+  calendar3d.ts            3D bars (Three.js): colours from tokens, hover/tap, focus marker, rise
   calendar-views.ts        3D/grid switch, WebGL2 check, lazy loading
   repos.ts                 repo cards, language shares, overall summary
   uipath.ts                UiPath logo and the rule for UiPath repos
-  theme.ts                 light/dark toggle
-  style.css                design tokens (colour, type, space) and layout
+  theme.ts                 light/dark toggle with a cross-fade
+  style.css                design tokens (colour, type, space, motion), layout and motion
   fonts/                   Gloock and Figtree woff2 files with their licences
 public/
   theme-boot.js            applies the saved theme before the first paint
@@ -103,5 +109,5 @@ scripts/
 | 1 | All features with a plain look, deploy to GitHub Pages | `feat/initial-site` | Done |
 | 2 | Visual design: type, colour, layout, light and dark theme | `feat/visual-design` | Done |
 | 3 | 3D contribution chart with hover detail | `feat/contributions-3d` | Done |
-| 4 | Motion and micro-interactions | `feat/motion` | Next |
-| 5 | Accessibility, performance and security review | `chore/quality-audit` | Planned |
+| 4 | Motion and micro-interactions | `feat/motion` | Done |
+| 5 | Accessibility, performance and security review | `chore/quality-audit` | Next |
