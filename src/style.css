@@ -635,6 +635,29 @@ footer p {
   border-radius: var(--radius-pill);
 }
 
+/* Each language bar draws from the left as it scrolls into view, tied to the scrollbar (it
+   runs back on the way up). Decorative, so browsers without scroll timelines and reduced
+   motion just show the finished bar. */
+@media (prefers-reduced-motion: no-preference) {
+  @supports ((animation-timeline: view()) and (animation-range: entry)) {
+    .share-bar {
+      animation: share-draw linear both;
+      animation-timeline: view();
+      animation-range: entry 100% cover 50%;
+    }
+  }
+}
+
+@keyframes share-draw {
+  from {
+    clip-path: inset(0 100% 0 0);
+  }
+
+  to {
+    clip-path: inset(0);
+  }
+}
+
 .share-list {
   display: flex;
   flex-wrap: wrap;
