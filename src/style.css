@@ -635,7 +635,8 @@ footer p {
   border-radius: var(--radius-pill);
 }
 
-/* Each language bar draws from the left as it scrolls into view, tied to the scrollbar (it
+/* Each language bar draws from the left over the first 180px of scroll after it enters (a
+   fixed distance, so bars near the page end finish on tall screens too), tied to the scrollbar (it
    runs back on the way up). Decorative, so browsers without scroll timelines and reduced
    motion just show the finished bar. */
 @media (prefers-reduced-motion: no-preference) {
@@ -643,7 +644,7 @@ footer p {
     .share-bar {
       animation: share-draw linear both;
       animation-timeline: view();
-      animation-range: entry 100% cover 50%;
+      animation-range: entry 100% cover 180px;
     }
   }
 }
