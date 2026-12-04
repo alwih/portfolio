@@ -215,7 +215,11 @@ export function mountCalendar3D(
   };
   new ResizeObserver(fit).observe(host);
 
+  // Set while the first-view rise is waiting or running; any pointed or focused day ends it,
+  // so the marker and tooltip never stand on a bar that is still growing.
+  let endRise: (() => void) | null = null;
   const setActive = (index: number) => {
+    if (index >= 0) endRise?.();
     if (index === active) return;
     active = index;
     const bar = bars[index];
@@ -285,32 +289,46 @@ export function mountCalendar3D(
   new MutationObserver(repaint).observe(document.documentElement, { attributeFilter: ['data-mode'] });
   window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', repaint);
 
-  // The rise runs once, when half the chart is on screen. Under reduced motion the bars just
-  // stand at their height.
+  // The rise runs once, when half the chart is on screen, and not before the hero's entrance
+  // has settled (on a tall screen both are in the first view). Under reduced motion the bars
+  // just stand at their height.
   if (window.matchMedia('(prefers-reduced-motion: no-preference)').matches) {
+    const HERO_SETTLED_MS = 1000; // after navigation start
+    let done = false;
+    let timer = 0;
     bars.forEach((bar, i) => placeBar(i, bar, MIN_HEIGHT));
-    const rise = (start: number) => {
-      const step = (now: number) => {
-        const elapsed = now - start;
-        bars.forEach((bar, i) => {
-          const t = Math.min(1, Math.max(0, (elapsed - bar.delay) / RISE_MS));
-          placeBar(i, bar, MIN_HEIGHT + (bar.height - MIN_HEIGHT) * easeOut(t));
-        });
-        mesh.instanceMatrix.needsUpdate = true;
-        render();
-        if (elapsed < RISE_SPREAD_MS + RISE_MS) requestAnimationFrame(step);
-      };
-      requestAnimationFrame(step);
+    const step = (start: number) => (now: number) => {
+      if (done) return;
+      const elapsed = now - start;
+      bars.forEach((bar, i) => {
+        const t = Math.min(1, Math.max(0, (elapsed - bar.delay) / RISE_MS));
+        placeBar(i, bar, MIN_HEIGHT + (bar.height - MIN_HEIGHT) * easeOut(t));
+      });
+      mesh.instanceMatrix.needsUpdate = true;
+      render();
+      if (elapsed < RISE_SPREAD_MS + RISE_MS) requestAnimationFrame(step(start));
+      else endRise = null;
     };
     const onScreen = new IntersectionObserver(
       (entries) => {
         if (!entries.some((entry) => entry.isIntersecting)) return;
         onScreen.disconnect();
-        rise(performance.now());
+        timer = window.setTimeout(
+          () => requestAnimationFrame((now) => step(now)(now)),
+          Math.max(0, HERO_SETTLED_MS - performance.now()),
+        );
       },
       { threshold: 0.5 },
     );
     onScreen.observe(host);
+    endRise = () => {
+      endRise = null;
+      done = true;
+      onScreen.disconnect();
+      clearTimeout(timer);
+      bars.forEach((bar, i) => placeBar(i, bar, bar.height));
+      mesh.instanceMatrix.needsUpdate = true;
+    };
   }
 
   return {
