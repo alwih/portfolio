@@ -718,3 +718,12 @@ footer p {
 .pill-toggle[aria-pressed='true'] {
   box-shadow: inset 0 0 0 1px currentColor;
 }
+
+/* Theme switch: the page cross-fades (view transition). Only opacity changes, nothing moves,
+   so it stays under reduced motion too. */
+::view-transition-group(root),
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation-duration: 300ms;
+  animation-timing-function: var(--ease-out);
+}
