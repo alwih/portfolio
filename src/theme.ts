@@ -8,7 +8,9 @@ export function setUpThemeToggle(button: HTMLButtonElement): void {
   const sync = () => button.setAttribute('aria-pressed', String(isDark()));
   sync();
   prefersDark.addEventListener('change', sync);
-  button.addEventListener('click', () => {
+  // The mode is read when the change runs (not on click), so a second click during the
+  // cross-fade still flips it back.
+  const toggle = () => {
     const mode = isDark() ? 'light' : 'dark';
     root.dataset.mode = mode;
     try {
@@ -17,5 +19,10 @@ export function setUpThemeToggle(button: HTMLButtonElement): void {
       // Storage blocked: the choice lasts for this page view only.
     }
     sync();
+  };
+  button.addEventListener('click', () => {
+    // Cross-fade the page between themes where view transitions exist; elsewhere it switches at once.
+    if (document.startViewTransition) document.startViewTransition(toggle);
+    else toggle();
   });
 }

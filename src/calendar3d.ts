@@ -31,11 +31,16 @@ const BAR_WIDTH = 0.78; // of one grid step, so bars keep a gap
 const MIN_HEIGHT = 0.08; // a day with no contributions is a flat tile
 const MAX_HEIGHT = 3.2;
 const START = { polar: 0.95, azimuth: -0.08 }; // radians: looking down and a little from the left
+// First view: the bars rise from the floor, week by week from the left, as time ran.
+const RISE_MS = 700; // one bar
+const RISE_SPREAD_MS = 600; // from the first week's start to the last week's
+const easeOut = (t: number) => 1 - (1 - t) ** 4; // close to --ease-enter
 
 interface Bar {
   cell: HTMLTableCellElement;
   level: number;
   height: number;
+  delay: number; // ms into the rise
   top: Vector3; // centre of the bar's top face, for the tooltip
 }
 
@@ -82,20 +87,25 @@ export function mountCalendar3D(
   const bars: Bar[] = [];
   const barIndex = new Map<HTMLTableCellElement, number>();
   const place = new Object3D();
+  const placeBar = (i: number, bar: Bar, height: number) => {
+    place.position.set(bar.top.x, 0, bar.top.z);
+    place.scale.set(1, height, 1);
+    place.updateMatrix();
+    mesh.setMatrixAt(i, place.matrix);
+  };
   days.forEach(({ day, col, row }, i) => {
     const cell = table.querySelector<HTMLTableCellElement>(`td[data-row="${row}"][data-col="${col}"]`);
     if (!cell) return;
     // Square root keeps one busy day from flattening the rest of the year.
     const height = day.count === 0 ? MIN_HEIGHT : 0.3 + Math.sqrt(day.count / max) * MAX_HEIGHT;
-    const x = col - centreCol;
-    const z = row - 3;
-    place.position.set(x, 0, z);
-    place.scale.set(1, height, 1);
-    place.updateMatrix();
-    mesh.setMatrixAt(i, place.matrix);
-    bars[i] = { cell, level: day.level, height, top: new Vector3(x, height, z) };
+    const delay = (col / Math.max(1, weeks.length - 1)) * RISE_SPREAD_MS;
+    const bar = { cell, level: day.level, height, delay, top: new Vector3(col - centreCol, height, row - 3) };
+    placeBar(i, bar, height);
+    bars[i] = bar;
     barIndex.set(cell, i);
   });
+  // Bounds from the full heights, so picking and culling hold while the bars are still low.
+  mesh.computeBoundingSphere();
 
   // The active day (hover, tap or keyboard focus) gets a marker drawn over every other bar, so
   // it stays visible behind bars in front of it: a field-ink box with a field-coloured outline,
@@ -205,7 +215,11 @@ export function mountCalendar3D(
   };
   new ResizeObserver(fit).observe(host);
 
+  // Set while the first-view rise is waiting or running; any pointed or focused day ends it,
+  // so the marker and tooltip never stand on a bar that is still growing.
+  let endRise: (() => void) | null = null;
   const setActive = (index: number) => {
+    if (index >= 0) endRise?.();
     if (index === active) return;
     active = index;
     const bar = bars[index];
@@ -274,6 +288,48 @@ export function mountCalendar3D(
   };
   new MutationObserver(repaint).observe(document.documentElement, { attributeFilter: ['data-mode'] });
   window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', repaint);
+
+  // The rise runs once, when half the chart is on screen, and not before the hero's entrance
+  // has settled (on a tall screen both are in the first view). Under reduced motion the bars
+  // just stand at their height.
+  if (window.matchMedia('(prefers-reduced-motion: no-preference)').matches) {
+    const HERO_SETTLED_MS = 1000; // after navigation start
+    let done = false;
+    let timer = 0;
+    bars.forEach((bar, i) => placeBar(i, bar, MIN_HEIGHT));
+    const step = (start: number) => (now: number) => {
+      if (done) return;
+      const elapsed = now - start;
+      bars.forEach((bar, i) => {
+        const t = Math.min(1, Math.max(0, (elapsed - bar.delay) / RISE_MS));
+        placeBar(i, bar, MIN_HEIGHT + (bar.height - MIN_HEIGHT) * easeOut(t));
+      });
+      mesh.instanceMatrix.needsUpdate = true;
+      render();
+      if (elapsed < RISE_SPREAD_MS + RISE_MS) requestAnimationFrame(step(start));
+      else endRise = null;
+    };
+    const onScreen = new IntersectionObserver(
+      (entries) => {
+        if (!entries.some((entry) => entry.isIntersecting)) return;
+        onScreen.disconnect();
+        timer = window.setTimeout(
+          () => requestAnimationFrame((now) => step(now)(now)),
+          Math.max(0, HERO_SETTLED_MS - performance.now()),
+        );
+      },
+      { threshold: 0.5 },
+    );
+    onScreen.observe(host);
+    endRise = () => {
+      endRise = null;
+      done = true;
+      onScreen.disconnect();
+      clearTimeout(timer);
+      bars.forEach((bar, i) => placeBar(i, bar, bar.height));
+      mesh.instanceMatrix.needsUpdate = true;
+    };
+  }
 
   return {
     anchor(cell) {
