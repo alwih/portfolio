@@ -111,6 +111,13 @@ body {
   overflow-x: clip;
 }
 
+/* "Talk with Me" scrolls down to the contact links; without motion it jumps. */
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
+}
+
 body {
   margin: 0;
   background: var(--color-paper);
@@ -179,10 +186,6 @@ h2 {
   align-items: center;
   gap: var(--space-xs) var(--space-lg);
   margin: 0 0 var(--space-xl);
-}
-
-.actions a:not(.button) {
-  padding-block: var(--space-sm);
 }
 
 .button {
@@ -646,6 +649,11 @@ a:not(.button):hover {
   flex-wrap: wrap;
   gap: var(--space-md);
   font-size: 0.875rem;
+}
+
+/* When the page is long enough to bring it there, the contact head stops below the top edge. */
+.contact {
+  scroll-margin-block-start: var(--space-xl);
 }
 
 .contact-links {
