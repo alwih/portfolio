@@ -7,27 +7,31 @@ Personal portfolio of Alwi Hassan, QA Engineer (manual and automation testing).
 ## Features
 
 - **Profile**: photo from GitHub, name, headline and a short about text, on a navy field that
-  opens the page.
+  opens the page. The **Talk with Me** button scrolls down to the contact links.
 - **Contribution calendar in 3D**: the last year of GitHub contributions as 3D bars on the same
   field, one bar per day, taller for busier days. Hover a bar (or tap it on a phone) to see how
-  many contributions that day has; drag with a mouse to tilt and turn it a little. The **3D view** button
-  switches to a flat grid of amber dots and back. The grid is also the keyboard and screen-reader
-  path: Tab to it and use the arrow keys, Home and End; in 3D the focused day's bar lights up.
+  many contributions that day has; drag with a mouse to tilt and turn it a little. The button
+  under the chart names the other view (**2D view** or **3D view**) and switches to it: a flat
+  grid of amber dots, or the bars. The grid is also the keyboard and screen-reader path: Tab to
+  it and use the arrow keys, Home and End; in 3D the focused day's bar lights up.
   Phones show the grid only (the whole year in 3D is too small to read or tap there), and so do
   browsers without WebGL2; three.js is then never downloaded. Wider touch screens start on the
   grid, with bigger days for fingers, and can switch to 3D.
 - **Repositories**: every public repo with its description, last update, stars (when there are
   any) and the share of each language in percent (one decimal, adds up to 100). UiPath projects,
   which GitHub counts no code language for, show as UiPath 100% with the UiPath logo. A summary
-  shows the languages across all repos, each repo counting equally.
+  shows the languages across the repos with code, each counting equally; UiPath projects are left
+  out of it.
 - **Contact**: email, LinkedIn and GitHub.
-- **Light and dark theme**: follows the device setting; the "Dark theme" button overrides it and
-  the choice is remembered on that device. The browser bar colour follows the theme in use.
+- **Light and dark theme**: follows the device setting. The round button at the top switches the
+  theme and shows where it goes (a moon on a light page, a sun on a dark one); the choice is
+  remembered on that device, and switching back to the device's own theme forgets it, so the page
+  follows the device again. The browser bar colour follows the theme in use.
 - **Motion**: the name and photo arrive once on load; the first time the 3D chart is on screen
   its bars rise from the floor, week by week, as the year ran; language bars draw in as they
   scroll into view; buttons and links answer hover and press; switching the theme cross-fades
-  the page. With the device's "reduce motion" setting on, nothing moves: the page stands as it
-  ends, and colour feedback stays.
+  the page; **Talk with Me** scrolls smoothly to the contact links. With the device's "reduce
+  motion" setting on, nothing moves: the page stands as it ends, and colour feedback stays.
 - **Fresh data**: the site is rebuilt every day, so the calendar and repo list stay current. The
   footer says when the data was fetched.
 - **Small things**: a favicon (nine calendar days), link previews with the photo when the address
@@ -152,3 +156,4 @@ scripts/
 | 5 | Accessibility, performance and security review | `chore/quality-audit` | Done |
 | 5.1 | Content with scripting off (GitHub data in the HTML at build time), no layout shift while the script loads | `feat/static-content` | Done |
 | 5.2 | Browser bar colour follows the theme toggle | `fix/theme-color` | Done |
+| 6 | Theme icon button, 3D/2D button names the view it opens, new headline, Talk with Me button, UiPath out of the overall language bar | `feat/hero-and-toggles` | Done |
