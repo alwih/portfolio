@@ -25,10 +25,12 @@ export function setUpCalendarViews(
   view: CalendarView,
 ): void {
   const wide = window.matchMedia('(min-width: 40rem)');
-  if (!hasWebGL2()) return;
-
   let chart: ReturnType<typeof load> | null = null;
   let failed = false;
+  // WebGL2 is checked once, and only on a wide screen: a GL context costs a phone real time.
+  let webgl2: boolean | undefined;
+  const can3D = () => !failed && wide.matches && (webgl2 ??= hasWebGL2());
+
   function load() {
     return import('./calendar3d').then(({ mountCalendar3D }) => mountCalendar3D(host, table, weeks, view));
   }
@@ -64,13 +66,14 @@ export function setUpCalendarViews(
 
   // Offer 3D only on wide screens; going narrow (a rotated tablet) returns to the grid.
   const sync = () => {
-    button.hidden = failed || !wide.matches;
-    section.classList.toggle('has-3d', !failed && wide.matches);
+    const on = can3D();
+    button.hidden = !on;
+    section.classList.toggle('has-3d', on);
     if (!wide.matches && pressed()) void show3D(false);
   };
   sync();
   wide.addEventListener('change', sync);
-  if (!wide.matches) return;
+  if (!can3D()) return;
 
   // 3D is the default on wide screens: load it just before the calendar scrolls into view.
   const observer = new IntersectionObserver(
