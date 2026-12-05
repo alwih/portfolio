@@ -29,11 +29,19 @@
             </p>
           </div>
           <div class="hero-photo">
+            <!-- The largest paint: fetched first. The GitHub original is 460px; phones show 10rem. -->
             <img
-              src="https://avatars.githubusercontent.com/u/46988213?s=640&amp;v=4"
+              src="https://avatars.githubusercontent.com/u/46988213?s=460&amp;v=4"
+              srcset="
+                https://avatars.githubusercontent.com/u/46988213?s=160&amp;v=4 160w,
+                https://avatars.githubusercontent.com/u/46988213?s=320&amp;v=4 320w,
+                https://avatars.githubusercontent.com/u/46988213?s=460&amp;v=4 460w
+              "
+              sizes="(max-width: 48rem) 10rem, 32rem"
               alt="Photo of Alwi Hassan"
               width="480"
               height="600"
+              fetchpriority="high"
             />
           </div>
         </section>
