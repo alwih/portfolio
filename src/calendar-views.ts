@@ -3,6 +3,7 @@
 // on a narrow screen the whole year in 3D is too small to read or tap, so it keeps the grid.
 // 3D is the default only with a mouse or trackpad; a touch screen starts on the grid (bigger
 // targets) and can switch. Without 3D the button stays hidden and the grid is the only view.
+// The button names the view a click opens: "3D view" under the grid, "2D view" under the chart.
 import type { CalendarView } from './calendar';
 import type { Day } from './github';
 
@@ -35,10 +36,14 @@ export function setUpCalendarViews(
   function load() {
     return import('./calendar3d').then(({ mountCalendar3D }) => mountCalendar3D(host, table, weeks, view));
   }
-  const pressed = () => button.getAttribute('aria-pressed') === 'true';
+  let on3D = false; // the view shown, or being loaded
+  const setView = (on: boolean) => {
+    on3D = on;
+    button.textContent = on ? '2D view' : '3D view';
+  };
 
   const show3D = async (on: boolean) => {
-    button.setAttribute('aria-pressed', String(on));
+    setView(on);
     view.hide();
     if (!on) {
       view.setAnchor(null);
@@ -48,7 +53,7 @@ export function setUpCalendarViews(
     }
     try {
       const ready = await (chart ??= load());
-      if (!pressed()) return; // switched back to the grid while loading
+      if (!on3D) return; // switched back to the grid while loading
       section.classList.add('is-3d');
       view.setAnchor(ready.anchor);
     } catch {
@@ -56,20 +61,20 @@ export function setUpCalendarViews(
       // the calendar if it was on the button.
       chart = null;
       failed = true;
-      button.setAttribute('aria-pressed', 'false');
+      setView(false);
       if (document.activeElement === button) table.querySelector<HTMLElement>('[tabindex="0"]')?.focus();
       sync();
     }
   };
 
-  button.addEventListener('click', () => show3D(!pressed()));
+  button.addEventListener('click', () => show3D(!on3D));
 
   // Offer 3D only on wide screens; going narrow (a rotated tablet) returns to the grid.
   const sync = () => {
     const on = can3D();
     button.hidden = !on;
     section.classList.toggle('has-3d', on);
-    if (!wide.matches && pressed()) void show3D(false);
+    if (!wide.matches && on3D) void show3D(false);
   };
   sync();
   wide.addEventListener('change', sync);
