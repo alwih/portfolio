@@ -1,0 +1,21 @@
+# Weekly update PRs for npm packages and workflow actions (actions stay pinned by SHA).
+# A release must be 7 days old before it is offered; security updates are not delayed.
+version: 2
+updates:
+  - package-ecosystem: npm
+    directory: /
+    schedule:
+      interval: weekly
+    cooldown:
+      default-days: 7
+    groups:
+      # three and its types must move together.
+      three:
+        patterns: ['three', '@types/three']
+
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: weekly
+    cooldown:
+      default-days: 7
