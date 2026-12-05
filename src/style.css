@@ -422,8 +422,20 @@ h2 {
 /* Until main.ts fills the grid, its space is held: the first paint can come before the script,
    and the page must not move when the grid, the 3D chart's box or the 3D button appear (CLS 0).
    The empty grid's height is its filled height: 9 gaps, the month row and 7 days. Wide screens
-   hold the chart's box and the button, as with WebGL2 (setUpCalendarViews). Scripting off
-   matches none of this and keeps the empty grid. */
+   hold the chart's box and the button, as with WebGL2 (setUpCalendarViews). */
+/* Scripting off: the grid is never filled, so the total stands alone, with no empty grid,
+   keyboard hint or legend under it. */
+@media (scripting: none) {
+  .contributions .calendar-scroll,
+  .contributions .year-foot {
+    display: none;
+  }
+
+  .year h2 {
+    margin-block-end: 0;
+  }
+}
+
 @media (scripting: enabled) {
   .calendar:empty {
     height: calc(9 * var(--space-2xs) + 1em + 7 * var(--cell));
