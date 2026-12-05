@@ -26,6 +26,7 @@
   --color-field-muted: oklch(78% 0.03 262);
   --color-paper: oklch(97% 0.006 262);
   --color-paper-2: oklch(94% 0.01 262);
+  --color-paper-2-hover: oklch(91.5% 0.014 262);
   --color-ink: oklch(21% 0.03 262);
   --color-muted: oklch(46% 0.025 262);
   --color-rule: oklch(88% 0.012 262);
@@ -77,6 +78,7 @@
   --color-field: oklch(20% 0.045 262);
   --color-paper: oklch(15% 0.015 262);
   --color-paper-2: oklch(19% 0.02 262);
+  --color-paper-2-hover: oklch(22.5% 0.026 262);
   --color-ink: oklch(94% 0.01 262);
   --color-muted: oklch(74% 0.02 262);
   --color-rule: oklch(29% 0.02 262);
@@ -91,6 +93,7 @@
     --color-field: oklch(20% 0.045 262);
     --color-paper: oklch(15% 0.015 262);
     --color-paper-2: oklch(19% 0.02 262);
+    --color-paper-2-hover: oklch(22.5% 0.026 262);
     --color-ink: oklch(94% 0.01 262);
     --color-muted: oklch(74% 0.02 262);
     --color-rule: oklch(29% 0.02 262);
@@ -635,12 +638,80 @@ a:not(.button):hover {
 }
 
 .repo {
+  position: relative;
+  isolation: isolate;
   display: grid;
   align-content: start;
   gap: var(--space-xs);
   padding: var(--space-lg);
+}
+
+/* The panel is drawn behind the content, so on hover the panel and its content lift while the
+   card's own box (the pointer target) stays still and never slides out from under the pointer. */
+.repo::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
   border-radius: var(--radius-panel);
   background: var(--color-paper-2);
+  transition: background-color var(--dur-out) var(--ease-out);
+}
+
+/* Pointing at a card (fine pointer) or reaching its name with the keyboard steps the panel up a
+   tone; with motion allowed the panel and its content also lift 2px. */
+.repo:has(a:focus-visible)::before {
+  background: var(--color-paper-2-hover);
+  transition-duration: var(--dur-in);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .repo:hover::before {
+    background: var(--color-paper-2-hover);
+    transition-duration: var(--dur-in);
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .repo::before,
+  .repo > * {
+    translate: 0 0;
+    transition-property: background-color, translate;
+    transition-duration: var(--dur-out);
+    transition-timing-function: var(--ease-out);
+  }
+
+  .repo:has(a:focus-visible)::before,
+  .repo:has(a:focus-visible) > * {
+    translate: 0 -2px;
+    transition-duration: var(--dur-in);
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    .repo:hover::before,
+    .repo:hover > * {
+      translate: 0 -2px;
+      transition-duration: var(--dur-in);
+    }
+  }
+
+  /* Each card fades up 16px as it enters the screen, tied to the scrollbar like the language
+     bars (it runs back on the way up), and is settled before its bar starts drawing. Cards on
+     screen at load are past their range. Decorative: without scroll timelines cards just stand. */
+  @supports ((animation-timeline: view()) and (animation-range: entry)) {
+    .repo {
+      animation: card-enter auto linear backwards;
+      animation-timeline: view();
+      animation-range: entry 0% entry 70%;
+    }
+  }
+}
+
+@keyframes card-enter {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
 }
 
 /* The page script opens the repo from anywhere on its card (repos.ts). */
