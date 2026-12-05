@@ -46,6 +46,17 @@ export function renderShares(shares: Share[]): HTMLElement {
   return wrap;
 }
 
+/** A click anywhere on a card opens its repo, as the name link would. Not on a link (it acts
+ * itself), not after selecting text, not with a button other than the main one. The name stays
+ * the card's one link for the keyboard and screen readers. */
+function openFromCard(event: MouseEvent, link: HTMLAnchorElement): void {
+  if (event.button !== 0 || event.shiftKey || event.altKey) return;
+  if (event.target instanceof Element && event.target.closest('a')) return;
+  if (getSelection()?.toString()) return;
+  if (event.ctrlKey || event.metaKey) window.open(link.href, '_blank', 'noopener');
+  else link.click();
+}
+
 export function renderRepos(list: HTMLElement, repos: Repo[]): void {
   list.replaceChildren(
     ...repos.map((repo) => {
@@ -57,6 +68,8 @@ export function renderRepos(list: HTMLElement, repos: Repo[]): void {
 
       const meta = el('p', 'repo-meta muted');
       meta.append(...repoMetaTexts(repo).map((text) => el('span', undefined, text)));
+
+      card.addEventListener('click', (event) => openFromCard(event, link));
 
       card.append(title);
       if (repo.description) card.append(el('p', 'repo-description', repo.description));

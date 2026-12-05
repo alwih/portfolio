@@ -643,6 +643,13 @@ a:not(.button):hover {
   background: var(--color-paper-2);
 }
 
+/* The page script opens the repo from anywhere on its card (repos.ts). */
+@media (scripting: enabled) {
+  .repo {
+    cursor: pointer;
+  }
+}
+
 .repo h3 {
   overflow-wrap: anywhere;
 }
