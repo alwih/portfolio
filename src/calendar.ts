@@ -130,7 +130,21 @@ export function renderCalendar(table: HTMLTableElement, tooltip: HTMLElement, we
     if (cell) show(cell);
     else hide();
   });
-  table.addEventListener('pointerleave', hide);
+  // A touch "leaves" as the finger lifts: only a mouse leaving hides the tooltip. After a tap
+  // it stays until another day, a scroll of the grid, focus leaving or Escape.
+  table.addEventListener('pointerleave', (event) => {
+    if (event.pointerType === 'mouse') hide();
+  });
+  // A scroll keeps the focused day's tooltip on its day (arrow keys scroll too); any other closes.
+  scroller?.addEventListener(
+    'scroll',
+    () => {
+      const focused = dayCell(document.activeElement);
+      if (focused) show(focused);
+      else hide();
+    },
+    { passive: true },
+  );
   table.addEventListener('focusin', (event) => {
     const cell = dayCell(event.target);
     if (cell) show(cell);
