@@ -235,7 +235,7 @@ h2 {
 .hero-photo {
   aspect-ratio: 4 / 5;
   overflow: clip;
-  border-radius: var(--radius-photo) var(--radius-photo) 0 0;
+  border-radius: var(--radius-photo);
 }
 
 .hero-photo img {
@@ -386,7 +386,6 @@ h2 {
     grid-row: 1;
     width: 10rem;
     aspect-ratio: 1;
-    border-radius: var(--radius-photo);
   }
 }
 
