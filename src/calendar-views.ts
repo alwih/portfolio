@@ -1,7 +1,8 @@
 // Switches the calendar between the 3D chart and the 2D grid. The 3D chart (and three.js)
 // loads only when it is shown, and only in a browser with WebGL2 on a screen 40rem or wider:
-// on a phone the whole year in 3D is too small to read or tap, so phones keep the grid.
-// Without 3D the button stays hidden and the grid is the only view.
+// on a narrow screen the whole year in 3D is too small to read or tap, so it keeps the grid.
+// 3D is the default only with a mouse or trackpad; a touch screen starts on the grid (bigger
+// targets) and can switch. Without 3D the button stays hidden and the grid is the only view.
 import type { CalendarView } from './calendar';
 import type { Day } from './github';
 
@@ -57,8 +58,7 @@ export function setUpCalendarViews(
       failed = true;
       button.setAttribute('aria-pressed', 'false');
       if (document.activeElement === button) table.querySelector<HTMLElement>('[tabindex="0"]')?.focus();
-      button.hidden = true;
-      section.classList.remove('has-3d');
+      sync();
     }
   };
 
@@ -73,9 +73,10 @@ export function setUpCalendarViews(
   };
   sync();
   wide.addEventListener('change', sync);
-  if (!can3D()) return;
+  if (!can3D() || !window.matchMedia('(pointer: fine)').matches) return;
 
-  // 3D is the default on wide screens: load it just before the calendar scrolls into view.
+  // 3D is the default on wide screens with a fine pointer: load it just before the calendar
+  // scrolls into view. (A screen that only becomes wide later gets the button, not the default.)
   const observer = new IntersectionObserver(
     (entries) => {
       if (!entries.some((entry) => entry.isIntersecting)) return;
