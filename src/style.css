@@ -310,6 +310,7 @@ h2 {
 }
 
 .has-3d .calendar-scroll {
+  box-sizing: border-box; /* the padding is inside the chart's height */
   min-height: var(--chart-height);
 }
 
@@ -415,6 +416,29 @@ h2 {
 @media (pointer: coarse) {
   .calendar {
     --cell: 20px;
+  }
+}
+
+/* Until main.ts fills the grid, its space is held: the first paint can come before the script,
+   and the page must not move when the grid, the 3D chart's box or the 3D button appear (CLS 0).
+   The empty grid's height is its filled height: 9 gaps, the month row and 7 days. Wide screens
+   hold the chart's box and the button, as with WebGL2 (setUpCalendarViews). Scripting off
+   matches none of this and keeps the empty grid. */
+@media (scripting: enabled) {
+  .calendar:empty {
+    height: calc(9 * var(--space-2xs) + 1em + 7 * var(--cell));
+  }
+}
+
+@media (scripting: enabled) and (min-width: 40rem) {
+  .calendar-scroll:has(> .calendar:empty) {
+    box-sizing: border-box;
+    min-height: var(--chart-height);
+  }
+
+  .contributions:has(.calendar:empty) #view-toggle[hidden] {
+    display: inline-block;
+    visibility: hidden;
   }
 }
 
