@@ -768,6 +768,56 @@ footer p {
   transition-duration: var(--dur-in);
 }
 
+/* Theme button: round, icon only. It shows where a click goes: a moon on a light page, a sun
+   on a dark one. The theme in use picks the icon and its name (data-mode, else the OS setting),
+   so both are right before the script runs and when the OS setting changes. */
+.icon-toggle {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  padding: 0;
+}
+
+.theme-icon {
+  display: block;
+}
+
+.theme-to-light,
+:root[data-mode='dark'] .theme-to-dark {
+  display: none;
+}
+
+:root[data-mode='dark'] .theme-to-light {
+  display: block;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-mode]) .theme-to-dark {
+    display: none;
+  }
+
+  :root:not([data-mode]) .theme-to-light {
+    display: block;
+  }
+}
+
+/* Scripting off: the button cannot switch anything, so it keeps its place but does not show. */
+@media (scripting: none) {
+  #theme-toggle {
+    visibility: hidden;
+  }
+}
+
+/* Read by screen readers, not shown. */
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
 /* Pressed reads as a second ring, never a fill: the page keeps one filled button. */
 .pill-toggle[aria-pressed='true'] {
   box-shadow: inset 0 0 0 1px currentColor;
