@@ -22,7 +22,7 @@ Personal portfolio of Alwi Hassan, QA Engineer (manual and automation testing).
   shows the languages across all repos, each repo counting equally.
 - **Contact**: email, LinkedIn and GitHub.
 - **Light and dark theme**: follows the device setting; the "Dark theme" button overrides it and
-  the choice is remembered on that device.
+  the choice is remembered on that device. The browser bar colour follows the theme in use.
 - **Motion**: the name and photo arrive once on load; the first time the 3D chart is on screen
   its bars rise from the floor, week by week, as the year ran; language bars draw in as they
   scroll into view; buttons and links answer hover and press; switching the theme cross-fades
@@ -130,7 +130,7 @@ src/
   style.css                design tokens (colour, type, space, motion), layout and motion
   fonts/                   Gloock and Figtree woff2 files with their licences
 public/
-  theme-boot.js            applies the saved theme before the first paint
+  theme-boot.js            applies the saved theme before the first paint; browser bar colour
   favicon.svg
 scripts/
   fetch-github.mjs         GraphQL query -> src/data/github.json (git-ignored)
@@ -151,3 +151,4 @@ scripts/
 | 4 | Motion and micro-interactions | `feat/motion` | Done |
 | 5 | Accessibility, performance and security review | `chore/quality-audit` | Done |
 | 5.1 | Content with scripting off (GitHub data in the HTML at build time), no layout shift while the script loads | `feat/static-content` | Done |
+| 5.2 | Browser bar colour follows the theme toggle | `fix/theme-color` | Done |
