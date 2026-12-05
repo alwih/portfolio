@@ -53,6 +53,8 @@ Checked on the built site (`npm run build && npm run preview`) with Lighthouse 1
 - Readable with scripting off: the build writes the contribution total, the repo count, the
   language shares (as text) and the repo cards into `index.html`. The page script replaces them
   with the same markup plus colours, so nothing moves. Only the contribution grid needs scripting.
+- No layout shift when the script runs late: until it fills the grid, the grid (and on wide
+  screens the 3D chart's box and its button) keeps its final size.
 - Dependencies pinned to exact versions, `npm audit` at 0; workflow actions pinned by commit SHA.
 - Every pull request, Dependabot's too, is type checked, built and audited (`check.yml`).
 - Dependabot opens weekly update PRs for npm and the workflow actions; a release must be 7 days
@@ -147,4 +149,4 @@ scripts/
 | 3 | 3D contribution chart with hover detail | `feat/contributions-3d` | Done |
 | 4 | Motion and micro-interactions | `feat/motion` | Done |
 | 5 | Accessibility, performance and security review | `chore/quality-audit` | Done |
-| 5.1 | Content with scripting off: GitHub data written into the HTML at build time | `feat/static-content` | Done |
+| 5.1 | Content with scripting off (GitHub data in the HTML at build time), no layout shift while the script loads | `feat/static-content` | Done |
