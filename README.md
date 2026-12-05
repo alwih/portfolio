@@ -48,7 +48,11 @@ Checked on the built site (`npm run build && npm run preview`) with Lighthouse 1
   policy, so any HTML string written into the page is blocked. Not possible without headers:
   `frame-ancestors` (framing) and violation reports.
 - No token or GitHub request in the page: the data is read at build time and bundled.
-- Text from GitHub reaches the page as text, never as HTML.
+- Text from GitHub reaches the page as text, never as HTML; the build escapes it where it writes
+  it into `index.html`.
+- Readable with scripting off: the build writes the contribution total, the repo count, the
+  language shares (as text) and the repo cards into `index.html`. The page script replaces them
+  with the same markup plus colours, so nothing moves. Only the contribution grid needs scripting.
 - Dependencies pinned to exact versions, `npm audit` at 0; workflow actions pinned by commit SHA.
 - Every pull request, Dependabot's too, is type checked, built and audited (`check.yml`).
 - Dependabot opens weekly update PRs for npm and the workflow actions; a release must be 7 days
@@ -107,14 +111,17 @@ by hand to start it again.
 ```
 index.html                 page markup: profile, about, sections, contact
 404.html                   page for a missing address
-vite.config.ts             base path, the Content Security Policy, the two pages
+vite.config.ts             base path, the Content Security Policy, the two pages, the GitHub
+                           data written into index.html
 src/
-  main.ts                  fills the sections from the GitHub data
+  main.ts                  fills the sections from the GitHub data (replaces the build's markup)
   github.ts                types for the data and the build-time import
   calendar.ts              contribution grid, keyboard moves, tooltip
   calendar3d.ts            3D bars (Three.js): colours from tokens, hover/tap, focus marker, rise
   calendar-views.ts        3D/grid switch, WebGL2 check, lazy loading
   repos.ts                 repo cards, language shares, overall summary
+  shares.ts                language share maths and card texts, shared by the page and the build
+  static-content.ts        the same sections as escaped HTML for index.html (build step)
   uipath.ts                UiPath logo and the rule for UiPath repos
   theme.ts                 light/dark toggle with a cross-fade
   style.css                design tokens (colour, type, space, motion), layout and motion
@@ -140,3 +147,4 @@ scripts/
 | 3 | 3D contribution chart with hover detail | `feat/contributions-3d` | Done |
 | 4 | Motion and micro-interactions | `feat/motion` | Done |
 | 5 | Accessibility, performance and security review | `chore/quality-audit` | Done |
+| 5.1 | Content with scripting off: GitHub data written into the HTML at build time | `feat/static-content` | Done |
