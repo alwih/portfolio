@@ -727,3 +727,10 @@ footer p {
   animation-duration: 300ms;
   animation-timing-function: var(--ease-out);
 }
+
+/* 404 page: the field fills the screen, the message sits low like the hero's text. */
+.not-found {
+  box-sizing: border-box;
+  min-height: 100svh;
+  padding-block-end: var(--space-2xl);
+}
