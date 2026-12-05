@@ -289,11 +289,13 @@ export function mountCalendar3D(
   new MutationObserver(repaint).observe(document.documentElement, { attributeFilter: ['data-mode'] });
   window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', repaint);
 
-  // The rise runs once, when half the chart is on screen, and not before the hero's entrance
-  // has settled (on a tall screen both are in the first view). Under reduced motion the bars
-  // just stand at their height.
+  // The rise runs once, when half the chart has stayed on screen for a moment, and not before
+  // the hero's entrance has settled (on a tall screen both are in the first view). A chart only
+  // scrolled past (the "Talk with Me" jump to the contact links) waits for the way back. Under
+  // reduced motion the bars just stand at their height.
   if (window.matchMedia('(prefers-reduced-motion: no-preference)').matches) {
     const HERO_SETTLED_MS = 1000; // after navigation start
+    const DWELL_MS = 250; // longer than a smooth scroll keeps the chart half on screen
     let done = false;
     let timer = 0;
     bars.forEach((bar, i) => placeBar(i, bar, MIN_HEIGHT));
@@ -311,11 +313,15 @@ export function mountCalendar3D(
     };
     const onScreen = new IntersectionObserver(
       (entries) => {
-        if (!entries.some((entry) => entry.isIntersecting)) return;
-        onScreen.disconnect();
+        clearTimeout(timer);
+        const latest = entries.at(-1);
+        if (!latest || latest.intersectionRatio < 0.5) return; // left (or not yet half) on screen
         timer = window.setTimeout(
-          () => requestAnimationFrame((now) => step(now)(now)),
-          Math.max(0, HERO_SETTLED_MS - performance.now()),
+          () => {
+            onScreen.disconnect();
+            requestAnimationFrame((now) => step(now)(now));
+          },
+          Math.max(DWELL_MS, HERO_SETTLED_MS - performance.now()),
         );
       },
       { threshold: 0.5 },

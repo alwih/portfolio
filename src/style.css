@@ -111,6 +111,13 @@ body {
   overflow-x: clip;
 }
 
+/* "Talk with Me" scrolls down to the contact links; without motion it jumps. */
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
+}
+
 body {
   margin: 0;
   background: var(--color-paper);
@@ -179,10 +186,6 @@ h2 {
   align-items: center;
   gap: var(--space-xs) var(--space-lg);
   margin: 0 0 var(--space-xl);
-}
-
-.actions a:not(.button) {
-  padding-block: var(--space-sm);
 }
 
 .button {
@@ -648,6 +651,11 @@ a:not(.button):hover {
   font-size: 0.875rem;
 }
 
+/* When the page is long enough to bring it there, the contact head stops below the top edge. */
+.contact {
+  scroll-margin-block-start: var(--space-xl);
+}
+
 .contact-links {
   display: flex;
   flex-wrap: wrap;
@@ -748,7 +756,7 @@ footer p {
 }
 
 
-/* On/off text buttons on the field: theme and 3D view. */
+/* Outlined buttons on the field: theme and the 3D/2D view switch. */
 .pill-toggle {
   min-height: 44px;
   padding: var(--space-xs) var(--space-md);
@@ -758,8 +766,10 @@ footer p {
   color: var(--color-field-ink);
   font: inherit;
   font-size: 0.875rem;
+  /* "2D view" and "3D view" take the same width, so nothing beside the button moves. */
+  font-variant-numeric: tabular-nums;
   cursor: pointer;
-  /* Only the border fades; the pressed ring is a state and appears at once. */
+  /* Only the border fades. */
   transition: border-color var(--dur-out) var(--ease-out);
 }
 
@@ -768,9 +778,54 @@ footer p {
   transition-duration: var(--dur-in);
 }
 
-/* Pressed reads as a second ring, never a fill: the page keeps one filled button. */
-.pill-toggle[aria-pressed='true'] {
-  box-shadow: inset 0 0 0 1px currentColor;
+/* Theme button: round, icon only. It shows where a click goes: a moon on a light page, a sun
+   on a dark one. The theme in use picks the icon and its name (data-mode, else the OS setting),
+   so both are right before the script runs and when the OS setting changes. */
+.icon-toggle {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  padding: 0;
+}
+
+.theme-icon {
+  display: block;
+}
+
+.theme-to-light,
+:root[data-mode='dark'] .theme-to-dark {
+  display: none;
+}
+
+:root[data-mode='dark'] .theme-to-light {
+  display: block;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-mode]) .theme-to-dark {
+    display: none;
+  }
+
+  :root:not([data-mode]) .theme-to-light {
+    display: block;
+  }
+}
+
+/* Scripting off: the button cannot switch anything, so it keeps its place but does not show. */
+@media (scripting: none) {
+  #theme-toggle {
+    visibility: hidden;
+  }
+}
+
+/* Read by screen readers, not shown. */
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
 }
 
 /* Theme switch: the page cross-fades (view transition). Only opacity changes, nothing moves,

@@ -1,6 +1,7 @@
-// Repository cards with each repo's language share, plus an overall summary in which
-// every repo with language data counts equally. The build writes the same markup into
-// index.html with no colours (static-content.ts); these functions replace it, box for box.
+// Repository cards with each repo's language share, plus an overall summary in which every
+// repo with code counts equally (UiPath repos only on their own cards). The build writes the
+// same markup into index.html with no colours (static-content.ts); these functions replace it,
+// box for box.
 import type { Repo } from './github';
 import { percentText, repoMetaTexts, repoShares, type Share } from './shares';
 import { UIPATH, uipathLogo } from './uipath';

@@ -15,7 +15,7 @@
     <meta property="og:type" content="profile" />
     <meta property="og:url" content="https://alwih.github.io/portfolio/" />
     <meta property="og:title" content="Alwi Hassan, QA Engineer" />
-    <meta property="og:description" content="QA Engineer testing IT and fintech products, by hand and in code." />
+    <meta property="og:description" content="Quality is a team sport. I help make the workload lighter." />
     <meta property="og:image" content="https://avatars.githubusercontent.com/u/46988213?s=460&amp;v=4" />
     <meta property="og:image:width" content="460" />
     <meta property="og:image:height" content="460" />
@@ -31,8 +31,17 @@
   <body>
     <header class="topbar">
       <div class="container topbar-inner">
-        <button id="theme-toggle" class="pill-toggle" type="button" aria-pressed="false">
-          Dark theme
+        <!-- Both choices are here and CSS shows the one for the theme in use (a moon on a light
+             page, a sun on a dark one), so the name is right before the script runs. -->
+        <button id="theme-toggle" class="pill-toggle icon-toggle" type="button">
+          <span class="theme-to-dark">
+            <svg class="theme-icon" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M9.8 3.79A8 8 0 0 0 20.21 14.2A8.5 8.5 0 1 1 9.8 3.79Z"></path></svg>
+            <span class="visually-hidden">Switch to dark theme</span>
+          </span>
+          <span class="theme-to-light">
+            <svg class="theme-icon" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="4"></circle><path d="M12 3v2.25M12 18.75V21M3 12h2.25M18.75 12H21M5.64 5.64l1.59 1.59M16.77 16.77l1.59 1.59M5.64 18.36l1.59-1.59M16.77 7.23l1.59-1.59"></path></svg>
+            <span class="visually-hidden">Switch to light theme</span>
+          </span>
         </button>
       </div>
     </header>
@@ -41,10 +50,9 @@
         <section class="hero container" aria-labelledby="name">
           <div class="hero-text">
             <h1 id="name">Alwi Hassan</h1>
-            <p class="sub">QA Engineer testing IT and fintech products, by hand and in code.</p>
+            <p class="sub">Quality is a team sport. I help make the workload lighter.</p>
             <p class="actions">
-              <a class="button" href="mailto:alwihassan22@gmail.com">Email Alwi</a>
-              <a href="https://www.linkedin.com/in/alwihassan/">LinkedIn</a>
+              <a class="button" href="#contact">Talk with Me</a>
             </p>
           </div>
           <div class="hero-photo">
@@ -89,9 +97,8 @@
               <span class="hint-3d hint-turn" aria-hidden="true">Drag to turn the chart.</span>
               <span class="hint-2d" aria-hidden="true">Hover or tap a day to see its count.</span>
             </p>
-            <button id="view-toggle" class="pill-toggle" type="button" aria-pressed="false" hidden>
-              3D view
-            </button>
+            <!-- Names the view a click opens: "3D view" under the grid, "2D view" under the chart. -->
+            <button id="view-toggle" class="pill-toggle" type="button" hidden>3D view</button>
             <div class="legend" aria-hidden="true">
               <span>Less</span>
               <span class="swatch" data-level="0"></span>
@@ -129,13 +136,13 @@
           <h2 id="repos-title"><span id="repo-count"></span> public repositories</h2>
           <div class="overall">
             <h3>Languages across them</h3>
-            <p class="muted">Each repository counts equally.</p>
+            <p class="muted">Each repository with code counts equally; UiPath projects are left out.</p>
             <div id="languages-overall"></div>
           </div>
           <ul id="repo-list" class="repo-list"></ul>
         </section>
 
-        <section class="contact" aria-labelledby="contact-title">
+        <section id="contact" class="contact" aria-labelledby="contact-title">
           <h2 id="contact-title">Talk testing with Alwi</h2>
           <ul class="contact-links">
             <li><a href="mailto:alwihassan22@gmail.com">alwihassan22@gmail.com</a></li>
