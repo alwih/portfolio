@@ -80,11 +80,13 @@
           </div>
           <div class="tooltip" id="calendar-tooltip" aria-hidden="true" hidden></div>
           <div class="year-foot">
+            <!-- The fixed sentence comes first: when the 3D hints replace the grid's, no text
+                 that is already on screen moves. -->
             <p id="calendar-help" class="hint">
+              Arrow keys move between days. Home and End go to the start and end of a row.
               <span class="hint-3d" aria-hidden="true">Hover or tap a bar to see its day.</span>
               <span class="hint-3d hint-turn" aria-hidden="true">Drag to turn the chart.</span>
               <span class="hint-2d" aria-hidden="true">Hover or tap a day to see its count.</span>
-              Arrow keys move between days. Home and End go to the start and end of a row.
             </p>
             <button id="view-toggle" class="pill-toggle" type="button" aria-pressed="false" hidden>
               3D view

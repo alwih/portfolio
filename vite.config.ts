@@ -1,4 +1,6 @@
 import { defineConfig, type Plugin } from 'vite';
+import github from './src/data/github.json' with { type: 'json' };
+import { fillStaticContent } from './src/static-content.ts';
 
 // Content Security Policy of the built pages. GitHub Pages sends no custom headers, so it is a
 // <meta> tag, where frame-ancestors and reporting do not work. Only the GitHub avatar comes
@@ -22,10 +24,23 @@ const cspMeta: Plugin = {
   ],
 };
 
+// Writes the GitHub numbers and the repository list into index.html, so the page reads with
+// scripting off. The data is a config dependency: the dev server restarts when it changes.
+const staticContent: Plugin = {
+  name: 'static-content',
+  transformIndexHtml: {
+    order: 'pre',
+    handler(html, ctx) {
+      if (!/(^|\/)index\.html$/.test(ctx.filename)) return html; // not 404.html
+      return fillStaticContent(html, github);
+    },
+  },
+};
+
 // Served as a GitHub Pages project page: https://alwih.github.io/portfolio/
 export default defineConfig({
   base: '/portfolio/',
-  plugins: [cspMeta],
+  plugins: [staticContent, cspMeta],
   build: {
     // three.js is one lazy chunk (about 560 kB, 140 kB gzipped) loaded only for the 3D view.
     chunkSizeWarningLimit: 600,
