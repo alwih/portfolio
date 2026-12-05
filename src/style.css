@@ -176,11 +176,12 @@ h2 {
   overflow-wrap: break-word;
 }
 
-/* The role under the name: field ink and heavier than the muted line below it. */
+/* The role under the name: the sub line's size, in field ink and bold, so it reads above the
+   muted line below it. */
 .role {
   margin: var(--space-sm) 0 0;
-  font-size: 1.5rem;
-  font-weight: 600;
+  font-size: 1.25rem;
+  font-weight: 700;
 }
 
 .sub {
