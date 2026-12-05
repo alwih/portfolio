@@ -22,8 +22,9 @@ Personal portfolio of Alwi Hassan, QA Engineer (manual and automation testing).
   any) and the share of each language in percent (one decimal, adds up to 100). UiPath projects,
   which GitHub counts no code language for, show as UiPath 100% with the UiPath logo. A summary
   shows the languages across the repos with code, each counting equally; UiPath projects are left
-  out of it. A click anywhere on a card opens its repo on GitHub (a click after selecting text
-  does not; Ctrl or Cmd opens a new tab); the keyboard reaches each repo by its name link.
+  out of it. With scripting on, a click anywhere on a card opens its repo on GitHub (Ctrl, Cmd or
+  the middle button opens a new tab; a click that ends a text selection does not); the keyboard
+  reaches each repo by its name link.
 - **Contact**: email, LinkedIn and GitHub.
 - **Light and dark theme**: follows the device setting. The round button at the top switches the
   theme and shows where it goes (a moon on a light page, a sun on a dark one); the choice is
