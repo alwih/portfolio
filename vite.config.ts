@@ -29,6 +29,8 @@ export default defineConfig({
   build: {
     // three.js is one lazy chunk (about 560 kB, 140 kB gzipped) loaded only for the 3D view.
     chunkSizeWarningLimit: 600,
+    // Never turn a small asset into a data: URL, which the CSP does not allow.
+    assetsInlineLimit: 0,
     // 404.html: the page GitHub Pages serves for a missing address.
     rolldownOptions: { input: ['index.html', '404.html'] },
   },
