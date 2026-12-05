@@ -47,14 +47,14 @@ export function renderShares(shares: Share[]): HTMLElement {
 }
 
 /** A click anywhere on a card opens its repo, as the name link would: the main button in the
- * same tab, the middle button (auxclick) or Ctrl/Cmd in a new tab. Not on a link (it acts
- * itself), not when the click ends a text selection, not with Shift or Alt. The name stays the
+ * same tab, the middle button (auxclick), Ctrl, Cmd or Shift in a new tab. Not on a link (it
+ * acts itself), not when the click ends a text selection, not with Alt. The name stays the
  * card's one link for the keyboard and screen readers. */
 function openFromCard(event: MouseEvent, link: HTMLAnchorElement): void {
-  if (event.button > 1 || event.shiftKey || event.altKey) return;
+  if (event.button > 1 || event.altKey) return;
   if (event.target instanceof Element && event.target.closest('a')) return;
   if (getSelection()?.toString()) return;
-  if (event.button === 1 || event.ctrlKey || event.metaKey) window.open(link.href, '_blank', 'noopener');
+  if (event.button === 1 || event.ctrlKey || event.metaKey || event.shiftKey) window.open(link.href, '_blank', 'noopener');
   else link.click();
 }
 
