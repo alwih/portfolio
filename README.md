@@ -39,7 +39,7 @@ Checked on the built site (`npm run build && npm run preview`) with Lighthouse 1
 
 | | Performance | Accessibility | Best practices | SEO |
 |---|---|---|---|---|
-| Phone | 96 | 100 | 100 | 100 |
+| Phone | 97 | 100 | 100 | 100 |
 | Desktop | 99 | 100 | 100 | 100 |
 
 - **Content Security Policy** as a `<meta>` tag in the built pages (GitHub Pages sends no custom
@@ -52,9 +52,10 @@ Checked on the built site (`npm run build && npm run preview`) with Lighthouse 1
   it into `index.html`.
 - Readable with scripting off: the build writes the contribution total, the repo count, the
   language shares (as text) and the repo cards into `index.html`. The page script replaces them
-  with the same markup plus colours, so nothing moves. Only the contribution grid needs scripting.
+  with the same markup plus colours, so nothing moves. Only the contribution grid needs scripting;
+  without it the section shows the total alone.
 - No layout shift when the script runs late: until it fills the grid, the grid (and on wide
-  screens the 3D chart's box and its button) keeps its final size.
+  screens the 3D chart's box and its button) keeps its final size. CLS 0 in every Lighthouse run.
 - Dependencies pinned to exact versions, `npm audit` at 0; workflow actions pinned by commit SHA.
 - Every pull request, Dependabot's too, is type checked, built and audited (`check.yml`).
 - Dependabot opens weekly update PRs for npm and the workflow actions; a release must be 7 days
