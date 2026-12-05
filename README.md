@@ -14,7 +14,8 @@ Personal portfolio of Alwi Hassan, QA Engineer (manual and automation testing).
   switches to a flat grid of amber dots and back. The grid is also the keyboard and screen-reader
   path: Tab to it and use the arrow keys, Home and End; in 3D the focused day's bar lights up.
   Phones show the grid only (the whole year in 3D is too small to read or tap there), and so do
-  browsers without WebGL2; three.js is then never downloaded.
+  browsers without WebGL2; three.js is then never downloaded. Wider touch screens start on the
+  grid, with bigger days for fingers, and can switch to 3D.
 - **Repositories**: every public repo with its description, last update, stars (when there are
   any) and the share of each language in percent (one decimal, adds up to 100). UiPath projects,
   which GitHub counts no code language for, show as UiPath 100% with the UiPath logo. A summary
@@ -29,6 +30,29 @@ Personal portfolio of Alwi Hassan, QA Engineer (manual and automation testing).
   ends, and colour feedback stays.
 - **Fresh data**: the site is rebuilt every day, so the calendar and repo list stay current. The
   footer says when the data was fetched.
+- **Small things**: a favicon (nine calendar days), link previews with the photo when the address
+  is shared, and a 404 page for any address under `/portfolio/` that does not exist.
+
+## Quality and security
+
+Checked on the built site (`npm run build && npm run preview`) with Lighthouse 13.6:
+
+| | Performance | Accessibility | Best practices | SEO |
+|---|---|---|---|---|
+| Phone | 96 | 100 | 100 | 100 |
+| Desktop | 99 | 100 | 100 | 100 |
+
+- **Content Security Policy** as a `<meta>` tag in the built pages (GitHub Pages sends no custom
+  headers): scripts, styles and fonts from the site itself only, images also from
+  `avatars.githubusercontent.com`; no plugins, `<base>` or form targets; Trusted Types with no
+  policy, so any HTML string written into the page is blocked. Not possible without headers:
+  `frame-ancestors` (framing) and violation reports.
+- No token or GitHub request in the page: the data is read at build time and bundled.
+- Text from GitHub reaches the page as text, never as HTML.
+- Dependencies pinned to exact versions, `npm audit` at 0; workflow actions pinned by commit SHA.
+- Every pull request, Dependabot's too, is type checked, built and audited (`check.yml`).
+- Dependabot opens weekly update PRs for npm and the workflow actions; a release must be 7 days
+  old first (security updates do not wait).
 
 ## Tech stack
 
@@ -82,6 +106,8 @@ by hand to start it again.
 
 ```
 index.html                 page markup: profile, about, sections, contact
+404.html                   page for a missing address
+vite.config.ts             base path, the Content Security Policy, the two pages
 src/
   main.ts                  fills the sections from the GitHub data
   github.ts                types for the data and the build-time import
@@ -95,10 +121,13 @@ src/
   fonts/                   Gloock and Figtree woff2 files with their licences
 public/
   theme-boot.js            applies the saved theme before the first paint
+  favicon.svg
 scripts/
   fetch-github.mjs         GraphQL query -> src/data/github.json (git-ignored)
   fixtures/github.sample.json
 .github/workflows/deploy.yml
+.github/workflows/check.yml  type check, build and npm audit on every pull request
+.github/dependabot.yml
 ```
 
 ## Progress
@@ -110,4 +139,4 @@ scripts/
 | 2 | Visual design: type, colour, layout, light and dark theme | `feat/visual-design` | Done |
 | 3 | 3D contribution chart with hover detail | `feat/contributions-3d` | Done |
 | 4 | Motion and micro-interactions | `feat/motion` | Done |
-| 5 | Accessibility, performance and security review | `chore/quality-audit` | Next |
+| 5 | Accessibility, performance and security review | `chore/quality-audit` | Done |

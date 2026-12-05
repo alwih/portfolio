@@ -53,6 +53,8 @@ const res = await fetch('https://api.github.com/graphql', {
     'User-Agent': 'web-portfolio-build',
   },
   body: JSON.stringify({ query: QUERY, variables: { login: LOGIN } }),
+  // A hung request must not hold the Pages deploy queue.
+  signal: AbortSignal.timeout(30_000),
 });
 if (!res.ok) throw new Error(`GitHub GraphQL request failed: ${res.status} ${res.statusText}`);
 
