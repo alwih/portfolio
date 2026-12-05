@@ -36,18 +36,20 @@ export function setUpCalendarViews(
   function load() {
     return import('./calendar3d').then(({ mountCalendar3D }) => mountCalendar3D(host, table, weeks, view));
   }
-  let on3D = false; // the view shown, or being loaded
-  const setView = (on: boolean) => {
-    on3D = on;
-    button.textContent = on ? '2D view' : '3D view';
+  let on3D = false; // the view asked for: shown, or still loading
+  // The label changes with the view on screen, not with the click: while the chart loads, the
+  // grid is still there and the button still offers 3D.
+  const setLabel = (shown3D: boolean) => {
+    button.textContent = shown3D ? '2D view' : '3D view';
   };
 
   const show3D = async (on: boolean) => {
-    setView(on);
+    on3D = on;
     view.hide();
     if (!on) {
       view.setAnchor(null);
       section.classList.remove('is-3d');
+      setLabel(false);
       chart?.then((ready) => ready.clearHighlight(), () => {});
       return;
     }
@@ -55,14 +57,14 @@ export function setUpCalendarViews(
       const ready = await (chart ??= load());
       if (!on3D) return; // switched back to the grid while loading
       section.classList.add('is-3d');
+      setLabel(true);
       view.setAnchor(ready.anchor);
     } catch {
       // The chunk or WebGL failed: stay on the grid and drop the button, keeping focus on
       // the calendar if it was on the button.
       chart = null;
       failed = true;
-      setView(false);
-      if (document.activeElement === button) table.querySelector<HTMLElement>('[tabindex="0"]')?.focus();
+      on3D = false;
       sync();
     }
   };
@@ -72,6 +74,8 @@ export function setUpCalendarViews(
   // Offer 3D only on wide screens; going narrow (a rotated tablet) returns to the grid.
   const sync = () => {
     const on = can3D();
+    // A button about to hide hands its focus to the grid, so the keyboard keeps its place.
+    if (!on && document.activeElement === button) table.querySelector<HTMLElement>('[tabindex="0"]')?.focus();
     button.hidden = !on;
     section.classList.toggle('has-3d', on);
     if (!wide.matches && on3D) void show3D(false);
