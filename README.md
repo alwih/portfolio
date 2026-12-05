@@ -143,17 +143,3 @@ scripts/
 .github/workflows/check.yml  type check, build and npm audit on every pull request
 .github/dependabot.yml
 ```
-
-## Progress
-
-| Phase | What | Branch | Status |
-|---|---|---|---|
-| 0 | Repository setup: `.gitignore`, README | `master` | Done |
-| 1 | All features with a plain look, deploy to GitHub Pages | `feat/initial-site` | Done |
-| 2 | Visual design: type, colour, layout, light and dark theme | `feat/visual-design` | Done |
-| 3 | 3D contribution chart with hover detail | `feat/contributions-3d` | Done |
-| 4 | Motion and micro-interactions | `feat/motion` | Done |
-| 5 | Accessibility, performance and security review | `chore/quality-audit` | Done |
-| 5.1 | Content with scripting off (GitHub data in the HTML at build time), no layout shift while the script loads | `feat/static-content` | Done |
-| 5.2 | Browser bar colour follows the theme toggle | `fix/theme-color` | Done |
-| 6 | Theme icon button, 3D/2D button names the view it opens, new headline, Talk with Me button, UiPath out of the overall language bar | `feat/hero-and-toggles` | Done |
