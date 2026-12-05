@@ -344,6 +344,10 @@ h2 {
   display: inline;
 }
 
+.is-3d .hint-2d {
+  display: none;
+}
+
 /* Turning the chart is a mouse gesture; on touch a drag scrolls the page. */
 @media (pointer: coarse) {
   .is-3d .hint-turn {
@@ -392,6 +396,8 @@ h2 {
   overflow-y: hidden;
   /* No inline padding: the sticky day labels must sit flush with the scroll edge. */
   padding-block: var(--space-2xs);
+  /* A day scrolled into view by the arrow keys stops beside the labels, not under them. */
+  scroll-padding-inline-start: calc(2rem + 2 * var(--space-2xs));
 }
 
 .calendar {
@@ -403,6 +409,13 @@ h2 {
   border-spacing: var(--space-2xs);
   font-size: 0.75rem;
   line-height: 1;
+}
+
+/* Touch: 20px days on a 24px pitch, the smallest target WCAG 2.5.8 allows. The grid scrolls. */
+@media (pointer: coarse) {
+  .calendar {
+    --cell: 20px;
+  }
 }
 
 .calendar th {
@@ -458,6 +471,11 @@ h2 {
 .calendar td[data-level]:hover {
   outline: 2px solid var(--color-field-ink);
   outline-offset: 1px;
+}
+
+/* An amber ring would sit among amber days; the focused day takes the ink ring, like hover. */
+.calendar td:focus-visible {
+  outline-color: var(--color-field-ink);
 }
 
 .tooltip {
