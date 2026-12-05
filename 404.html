@@ -6,19 +6,21 @@
     <title>Page not found, Alwi Hassan</title>
     <meta name="robots" content="noindex" />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <meta name="theme-color" content="#162644" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#0a152a" media="(prefers-color-scheme: dark)" />
     <script src="/theme-boot.js"></script>
     <link rel="stylesheet" href="/src/style.css" />
   </head>
   <body>
-    <!-- GitHub Pages serves this for any missing address under /portfolio/. Links are absolute
-         because the missing address can be at any depth. -->
+    <!-- GitHub Pages serves this for any missing address under /portfolio/. Every URL is absolute
+         (Vite adds the base), because the missing address can be at any depth. -->
     <main class="field">
       <section class="hero container not-found" aria-labelledby="title">
         <div class="hero-text">
           <h1 id="title">Page not found</h1>
           <p class="sub">There is no page at this address. The portfolio is a single page.</p>
           <p class="actions">
-            <a class="button" href="/portfolio/">Go to the portfolio</a>
+            <a class="button" href="%BASE_URL%">Go to the portfolio</a>
           </p>
         </div>
       </section>
