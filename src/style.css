@@ -173,6 +173,13 @@ h2 {
   overflow-wrap: break-word;
 }
 
+/* The role under the name: field ink and heavier than the muted line below it. */
+.role {
+  margin: var(--space-sm) 0 0;
+  font-size: 1.5rem;
+  font-weight: 600;
+}
+
 .sub {
   max-width: 30ch;
   margin: var(--space-lg) 0 var(--space-xl);
@@ -245,13 +252,19 @@ h2 {
   object-fit: cover;
 }
 
-/* Entrance, once on load: the name rises, then the line and actions under it; the photo is
+/* Entrance, once on load: the name rises, then the role, the line and actions; the photo is
    never hidden, it only settles. Without motion (or before CSS) the hero simply stands. */
 @media (prefers-reduced-motion: no-preference) {
   .hero h1,
+  .role,
   .sub,
   .actions {
     animation: hero-rise 700ms var(--ease-enter) backwards;
+  }
+
+  .role {
+    animation-duration: 520ms;
+    animation-delay: 200ms;
   }
 
   .sub {
