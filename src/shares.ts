@@ -35,9 +35,12 @@ export function repoShares(repo: Repo): Share[] {
   return toShares(repo.languages.map((l) => ({ name: l.name, color: l.color, weight: l.size })));
 }
 
+/** The languages across the repos, each repo with code counting equally. UiPath repos are left
+ * out: they hold workflow files, not code (their own cards still show UiPath 100%). */
 export function overallShares(repos: Repo[]): Share[] {
   const weights = new Map<string, { color: string | null; weight: number }>();
   for (const repo of repos) {
+    if (isUiPathRepo(repo.languages.length, repo.description)) continue;
     for (const share of repoShares(repo)) {
       const entry = weights.get(share.name) ?? { color: share.color, weight: 0 };
       entry.weight += share.percent;
