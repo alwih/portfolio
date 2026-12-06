@@ -6,14 +6,11 @@
 // vite.config.ts loads this file: its imports (and those of shares.ts) name the .ts file, as
 // Vite's native config loader needs.
 import type { GitHubData, Repo } from './github';
-import { dataNoteText, overallShares, percentText, repoMetaTexts, repoShares, totalText, type Share } from './shares.ts';
+import { dataNoteText, overallShares, percentText, repoMetaTexts, repoShares, safeUrl, totalText, type Share } from './shares.ts';
 import { UIPATH, UIPATH_PATH, UIPATH_VIEWBOX } from './uipath.ts';
 
 const ESCAPES: Record<string, string> = { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' };
 const esc = (text: string) => text.replace(/[&<>"']/g, (c) => ESCAPES[c] ?? c);
-
-/** Only web links into the page: a data URL that is not http(s) becomes an inert "#". */
-const safeUrl = (url: string) => (/^https?:\/\//i.test(url) ? url : '#');
 
 const uipathSvg = () =>
   `<svg viewBox="${UIPATH_VIEWBOX}" aria-hidden="true" class="share-logo">` +

@@ -3,7 +3,7 @@
 // same markup into index.html with no colours (static-content.ts); these functions replace it,
 // box for box.
 import type { Repo } from './github';
-import { percentText, repoMetaTexts, repoShares, type Share } from './shares';
+import { percentText, repoMetaTexts, repoShares, safeUrl, type Share } from './shares';
 import { UIPATH, uipathLogo } from './uipath';
 
 const FALLBACK_COLOR = 'var(--color-muted)'; // a language GitHub has no colour for
@@ -46,17 +46,32 @@ export function renderShares(shares: Share[]): HTMLElement {
   return wrap;
 }
 
+/** A click anywhere on a card opens its repo, as the name link would: the main button in the
+ * same tab, the middle button (auxclick), Ctrl, Cmd or Shift in a new tab. Not on a link (it
+ * acts itself), not when the click ends a text selection, not with Alt. The name stays the
+ * card's one link for the keyboard and screen readers. */
+function openFromCard(event: MouseEvent, link: HTMLAnchorElement): void {
+  if (event.button > 1 || event.altKey) return;
+  if (event.target instanceof Element && event.target.closest('a')) return;
+  if (getSelection()?.toString()) return;
+  if (event.button === 1 || event.ctrlKey || event.metaKey || event.shiftKey) window.open(link.href, '_blank', 'noopener');
+  else link.click();
+}
+
 export function renderRepos(list: HTMLElement, repos: Repo[]): void {
   list.replaceChildren(
     ...repos.map((repo) => {
       const card = el('li', 'repo');
       const title = el('h3');
       const link = el('a', undefined, repo.name);
-      link.href = repo.url;
+      link.href = safeUrl(repo.url);
       title.append(link);
 
       const meta = el('p', 'repo-meta muted');
       meta.append(...repoMetaTexts(repo).map((text) => el('span', undefined, text)));
+
+      card.addEventListener('click', (event) => openFromCard(event, link));
+      card.addEventListener('auxclick', (event) => openFromCard(event, link));
 
       card.append(title);
       if (repo.description) card.append(el('p', 'repo-description', repo.description));

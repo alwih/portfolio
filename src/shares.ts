@@ -50,6 +50,9 @@ export function overallShares(repos: Repo[]): Share[] {
   return toShares([...weights].map(([name, { color, weight }]) => ({ name, color, weight })));
 }
 
+/** Only web links reach the page: a URL in the data that is not http(s) becomes an inert "#". */
+export const safeUrl = (url: string) => (/^https?:\/\//i.test(url) ? url : '#');
+
 export const percentText = (share: Share) => (share.percent > 0 ? `${share.percent.toFixed(1)}%` : '<0.1%');
 
 /** The meta line of a repository card: when it was last pushed, and its stars if any. */

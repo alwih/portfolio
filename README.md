@@ -6,8 +6,9 @@ Personal portfolio of Alwi Hassan, QA Engineer (manual and automation testing).
 
 ## Features
 
-- **Profile**: photo from GitHub, name, headline and a short about text, on a navy field that
-  opens the page. The **Talk with Me** button scrolls down to the contact links.
+- **Profile**: photo from GitHub (rounded on every corner), name, role (QA Engineer), headline and
+  a short about text, on a navy field that opens the page. The **Talk with Me** button scrolls
+  down to the contact links.
 - **Contribution calendar in 3D**: the last year of GitHub contributions as 3D bars on the same
   field, one bar per day, taller for busier days. Hover a bar (or tap it on a phone) to see how
   many contributions that day has; drag with a mouse to tilt and turn it a little. The button
@@ -21,17 +22,21 @@ Personal portfolio of Alwi Hassan, QA Engineer (manual and automation testing).
   any) and the share of each language in percent (one decimal, adds up to 100). UiPath projects,
   which GitHub counts no code language for, show as UiPath 100% with the UiPath logo. A summary
   shows the languages across the repos with code, each counting equally; UiPath projects are left
-  out of it.
+  out of it. With scripting on, a click anywhere on a card opens its repo on GitHub (Ctrl, Cmd,
+  Shift or the middle button opens a new tab; a click that ends a text selection does not); the
+  keyboard reaches each repo by its name link.
 - **Contact**: email, LinkedIn and GitHub.
 - **Light and dark theme**: follows the device setting. The round button at the top switches the
   theme and shows where it goes (a moon on a light page, a sun on a dark one); the choice is
   remembered on that device, and switching back to the device's own theme forgets it, so the page
   follows the device again. The browser bar colour follows the theme in use.
-- **Motion**: the name and photo arrive once on load; the first time the 3D chart is on screen
-  its bars rise from the floor, week by week, as the year ran; language bars draw in as they
-  scroll into view; buttons and links answer hover and press; switching the theme cross-fades
-  the page; **Talk with Me** scrolls smoothly to the contact links. With the device's "reduce
-  motion" setting on, nothing moves: the page stands as it ends, and colour feedback stays.
+- **Motion**: the name, role and photo arrive once on load; the first time the 3D chart is on
+  screen its bars rise from the floor, week by week, as the year ran; repo cards fade up as they
+  scroll into view, then their language bars draw in; a card lifts a little under the mouse or
+  when its name has keyboard focus; buttons and links answer hover and press; switching the theme
+  cross-fades the page; **Talk with Me** scrolls smoothly to the contact links. With the device's
+  "reduce motion" setting on, nothing moves: the page stands as it ends, and colour feedback
+  stays.
 - **Fresh data**: the site is rebuilt every day, so the calendar and repo list stay current. The
   footer says when the data was fetched.
 - **Small things**: a favicon (nine calendar days), link previews with the photo when the address
@@ -143,17 +148,3 @@ scripts/
 .github/workflows/check.yml  type check, build and npm audit on every pull request
 .github/dependabot.yml
 ```
-
-## Progress
-
-| Phase | What | Branch | Status |
-|---|---|---|---|
-| 0 | Repository setup: `.gitignore`, README | `master` | Done |
-| 1 | All features with a plain look, deploy to GitHub Pages | `feat/initial-site` | Done |
-| 2 | Visual design: type, colour, layout, light and dark theme | `feat/visual-design` | Done |
-| 3 | 3D contribution chart with hover detail | `feat/contributions-3d` | Done |
-| 4 | Motion and micro-interactions | `feat/motion` | Done |
-| 5 | Accessibility, performance and security review | `chore/quality-audit` | Done |
-| 5.1 | Content with scripting off (GitHub data in the HTML at build time), no layout shift while the script loads | `feat/static-content` | Done |
-| 5.2 | Browser bar colour follows the theme toggle | `fix/theme-color` | Done |
-| 6 | Theme icon button, 3D/2D button names the view it opens, new headline, Talk with Me button, UiPath out of the overall language bar | `feat/hero-and-toggles` | Done |
